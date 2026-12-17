@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Avaloka · Retail Margin & Dunnhumby Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    body { background: #0b101b; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .card { background: #111827; border: 1px solid #1e293b; border-radius: 0.75rem; }
+    .kpi-value { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+          <h1 class="text-lg font-semibold tracking-tight text-white">Avaloka — Retail Margin &amp; Promotion Analytics</h1>
+        </div>
+        <p class="mt-0.5 text-xs text-slate-400">Dunnhumby Retail Dataset · 299,787 Transactions · 102 Weeks · Verified Pipeline Aggregates</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <label class="text-xs text-slate-400">
+          Window
+          <select id="weekFilter" class="ml-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none">
+            <option value="all">All 102 Weeks</option>
+            <option value="y1">Weeks 1 – 52</option>
+            <option value="y2">Weeks 53 – 102</option>
+            <option value="last26">Last 26 Weeks</option>
+          </select>
+        </label>
+        <label class="text-xs text-slate-400">
+          Brand Focus
+          <select id="brandFilter" class="ml-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none">
+            <option value="all">All Brands</option>
+            <option value="national">National Brand</option>
+            <option value="private">Private Label</option>
+          </select>
+        </label>
+        <a href="https://github.com/manva-niso/Retail_database_analysis" target="_blank" rel="noreferrer" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500">GitHub Repo ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl space-y-6 px-6 py-6">
+    <!-- KPI Row -->
+    <section id="kpiGrid" class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6"></section>
+
+    <!-- Primary Charts -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div class="card p-5 lg:col-span-2">
+        <div class="mb-3 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Weekly Revenue &amp; Discount Trajectory</h2>
+            <p class="text-xs text-slate-400">Gross retail sales vs. retail &amp; coupon promotional discounts</p>
+          </div>
+          <span id="weekBadge" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300">102 weeks</span>
+        </div>
+        <div class="h-72"><canvas id="weeklyChart"></canvas></div>
+      </div>
+
+      <div class="card p-5">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Brand Mix &amp; Promo Share</h2>
+          <p class="text-xs text-slate-400">National vs. Private Label revenue &amp; discount volume</p>
+        </div>
+        <div class="h-72"><canvas id="brandChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Department & Campaigns -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div class="card p-5 lg:col-span-2">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Department Revenue Split (National vs. Private Label)</h2>
+          <p class="text-xs text-slate-400">Top 12 departments ranked by total sales value</p>
+        </div>
+        <div class="h-80"><canvas id="deptChart"></canvas></div>
+      </div>
+
+      <div class="card p-5">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Campaign Types &amp; Redemptions</h2>
+          <p class="text-xs text-slate-400">Targeted households vs. coupon redemptions by campaign tier</p>
+        </div>
+        <div class="h-80"><canvas id="campaignChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Demographics -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="card p-5">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Household Spend by Income Tier</h2>
+          <p class="text-xs text-slate-400">Total sales &amp; average spend per household</p>
+        </div>
+        <div class="h-72"><canvas id="incomeChart"></canvas></div>
+      </div>
+
+      <div class="card p-5">
+        <div class="mb-3">
+          <h2 class="text-sm font-semibold text-white">Household Spend by Age Group</h2>
+          <p class="text-xs text-slate-400">Total revenue &amp; household count by age bracket</p>
+        </div>
+        <div class="h-72"><canvas id="ageChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- Tables -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div class="card overflow-hidden">
+        <div class="border-b border-slate-800 px-5 py-3.5">
+          <h2 class="text-sm font-semibold text-white">Top 15 Product Commodities</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/70 text-slate-400">
+              <tr>
+                <th class="px-4 py-2.5">Commodity</th>
+                <th class="px-4 py-2.5">Dept</th>
+                <th class="px-4 py-2.5 text-right">Sales</th>
+                <th class="px-4 py-2.5 text-right">Retail Disc</th>
+                <th class="px-4 py-2.5 text-right">Units</th>
+              </tr>
+            </thead>
+            <tbody id="commodityBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card overflow-hidden">
+        <div class="border-b border-slate-800 px-5 py-3.5">
+          <h2 class="text-sm font-semibold text-white">Top 12 Stores by Sales</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900/70 text-slate-400">
+              <tr>
+                <th class="px-4 py-2.5">Store ID</th>
+                <th class="px-4 py-2.5 text-right">Sales</th>
+                <th class="px-4 py-2.5 text-right">Baskets</th>
+                <th class="px-4 py-2.5 text-right">Retail Disc</th>
+                <th class="px-4 py-2.5 text-right">Promo %</th>
+              </tr>
+            </thead>
+            <tbody id="storeBody" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    Chart.defaults.color = '#94a3b8';
+    Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.1)';
+    const fmtUSD = (n) => '$' + Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+    const fmtNum = (n) => Number(n).toLocaleString('en-US');
+    let DATA = null;
+    const charts = {};
+
+    function mountChart(id, cfg) {
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(document.getElementById(id), cfg);
+    }
+
+    function render() {
+      const wf = document.getElementById('weekFilter').value;
+      const bf = document.getElementById('brandFilter').value;
+
+      let weeks = DATA.weekly;
+      if (wf === 'y1') weeks = weeks.filter(w => w.week <= 52);
+      else if (wf === 'y2') weeks = weeks.filter(w => w.week > 52);
+      else if (wf === 'last26') weeks = weeks.slice(-26);
+
+      const sumSales = weeks.reduce((a, b) => a + b.sales, 0);
+      const sumRDisc = weeks.reduce((a, b) => a + b.retail_disc, 0);
+      const sumCDisc = weeks.reduce((a, b) => a + b.coupon_disc, 0);
+      const sumBaskets = weeks.reduce((a, b) => a + b.baskets, 0);
+      const promoPct = ((sumRDisc + sumCDisc) / Math.max(1, sumSales + sumRDisc + sumCDisc) * 100).toFixed(2);
+
+      document.getElementById('weekBadge').textContent = `${weeks.length} weeks selected`;
+
+      const kpis = [
+        { label: 'Net Sales (Window)', val: fmtUSD(sumSales), sub: `${fmtNum(sumBaskets)} baskets` },
+        { label: 'Total Discounts', val: fmtUSD(sumRDisc + sumCDisc), sub: `${promoPct}% effective promo rate` },
+        { label: 'Avg Basket Value', val: '$' + (sumSales / Math.max(1, sumBaskets)).toFixed(2), sub: `${fmtNum(DATA.kpis.transactions)} total lines` },
+        { label: 'Households', val: fmtNum(DATA.kpis.households), sub: `${fmtNum(DATA.kpis.skus_sold)} active SKUs` },
+        { label: 'Coupon Redemptions', val: fmtNum(DATA.kpis.coupon_redemptions), sub: `${fmtUSD(DATA.kpis.total_coupon_disc)} coupon disc` },
+        { label: 'Private Label Share', val: ((DATA.brands.find(b => b.brand === 'Private')?.sales || 0) / DATA.kpis.total_sales * 100).toFixed(1) + '%', sub: 'of total chain revenue' },
+      ];
+      document.getElementById('kpiGrid').innerHTML = kpis.map(k => `
+        <div class="card p-4">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">${k.label}</div>
+          <div class="kpi-value mt-1.5 text-xl font-bold text-white">${k.val}</div>
+          <div class="mt-1 text-[11px] text-slate-400">${k.sub}</div>
+        </div>
+      `).join('');
+
+      mountChart('weeklyChart', {
+        type: 'line',
+        data: {
+          labels: weeks.map(w => 'W' + w.week),
+          datasets: [
+            { label: 'Net Sales ($)', data: weeks.map(w => w.sales), borderColor: '#34d399', backgroundColor: 'rgba(52, 211, 153, 0.12)', fill: true, tension: 0.25, pointRadius: 0 },
+            { label: 'Retail Discounts ($)', data: weeks.map(w => w.retail_disc), borderColor: '#f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.08)', fill: true, tension: 0.25, pointRadius: 0, yAxisID: 'y1' },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: { title: { display: true, text: 'Sales ($)' } },
+            y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Discounts ($)' } }
+          }
+        }
+      });
+
+      mountChart('brandChart', {
+        type: 'doughnut',
+        data: {
+          labels: DATA.brands.map(b => b.brand),
+          datasets: [{
+            data: DATA.brands.map(b => b.sales),
+            backgroundColor: ['#38bdf8', '#34d399', '#94a3b8'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom' },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${fmtUSD(ctx.parsed)}` } }
+          }
+        }
+      });
+
+      const topDepts = DATA.departments.slice(0, 12);
+      const deptDatasets = [];
+      if (bf === 'all' || bf === 'national') {
+        deptDatasets.push({ label: 'National Brand ($)', data: topDepts.map(d => d.national_sales), backgroundColor: '#38bdf8' });
+      }
+      if (bf === 'all' || bf === 'private') {
+        deptDatasets.push({ label: 'Private Label ($)', data: topDepts.map(d => d.private_sales), backgroundColor: '#34d399' });
+      }
+      mountChart('deptChart', {
+        type: 'bar',
+        data: { labels: topDepts.map(d => d.dept), datasets: deptDatasets },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: bf === 'all' }, y: { stacked: bf === 'all' } }
+        }
+      });
+
+      mountChart('campaignChart', {
+        type: 'bar',
+        data: {
+          labels: DATA.campaigns.map(c => c.type),
+          datasets: [
+            { label: 'Targeted Households', data: DATA.campaigns.map(c => c.targeted_households), backgroundColor: '#818cf8' },
+            { label: 'Coupon Redemptions', data: DATA.campaigns.map(c => c.redemptions), backgroundColor: '#fbbf24' }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      mountChart('incomeChart', {
+        type: 'bar',
+        data: {
+          labels: DATA.income_demographics.map(i => i.income),
+          datasets: [
+            { label: 'Total Sales ($)', data: DATA.income_demographics.map(i => i.sales), backgroundColor: '#34d399' },
+            { label: 'Avg Spend / HH ($)', data: DATA.income_demographics.map(i => i.avg_spend), backgroundColor: '#38bdf8', yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: 'Total Sales ($)' } },
+            y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Avg Spend ($)' } }
+          }
+        }
+      });
+
+      mountChart('ageChart', {
+        type: 'bar',
+        data: {
+          labels: DATA.age_demographics.map(a => a.age),
+          datasets: [
+            { label: 'Total Sales ($)', data: DATA.age_demographics.map(a => a.sales), backgroundColor: '#a78bfa' },
+            { label: 'Avg Spend / HH ($)', data: DATA.age_demographics.map(a => a.avg_spend), backgroundColor: '#f472b6', yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: {
+            y: { title: { display: true, text: 'Total Sales ($)' } },
+            y1: { position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'Avg Spend ($)' } }
+          }
+        }
+      });
+
+      document.getElementById('commodityBody').innerHTML = DATA.top_commodities.map(c => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="px-4 py-2 font-medium text-slate-200">${c.commodity}</td>
+          <td class="px-4 py-2 text-slate-400">${c.dept}</td>
+          <td class="px-4 py-2 text-right font-mono text-emerald-400">${fmtUSD(c.sales)}</td>
+          <td class="px-4 py-2 text-right font-mono text-amber-400">${fmtUSD(c.retail_disc)}</td>
+          <td class="px-4 py-2 text-right font-mono text-slate-300">${fmtNum(c.units)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('storeBody').innerHTML = DATA.top_stores.map(s => {
+        const pct = (s.retail_disc / Math.max(1, s.sales + s.retail_disc) * 100).toFixed(1);
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="px-4 py-2 font-medium text-slate-200">Store #${s.store_id}</td>
+            <td class="px-4 py-2 text-right font-mono text-emerald-400">${fmtUSD(s.sales)}</td>
+            <td class="px-4 py-2 text-right font-mono text-slate-300">${fmtNum(s.baskets)}</td>
+            <td class="px-4 py-2 text-right font-mono text-amber-400">${fmtUSD(s.retail_disc)}</td>
+            <td class="px-4 py-2 text-right font-mono text-slate-300">${pct}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    fetch('./data/summary.json')
+      .then(r => r.json())
+      .then(d => {
+        DATA = d;
+        document.getElementById('weekFilter').addEventListener('change', render);
+        document.getElementById('brandFilter').addEventListener('change', render);
+        render();
+      });
+  </script>
+</body>
+</html>
