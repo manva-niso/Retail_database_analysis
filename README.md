@@ -4,28 +4,79 @@
 
 - **Interactive Analytics Dashboard (GitHub Pages):** [https://manva-niso.github.io/Retail_database_analysis/](https://manva-niso.github.io/Retail_database_analysis/)
 - **Detailed Study Write-up:** [`docs/README.md`](docs/README.md)
+- **Dataset Source:** [Dunnhumby Complete Journey](https://www.dunnhumby.com/source-files/)
+
+## Key Findings
+
+1. **Department Foot Traffic Concentration:** Top 3 departments drive **84.3%** of transactions (Grocery: `63.6%`, Drug GM: `10.8%`, Produce: `9.9%`).
+2. **Private-Label Opportunity Gap:** National Brands command `71.3%` of volume (`72.2%` of revenue) vs. Private Label at `28.7%`, highlighting margin-expansion runway in staple categories.
+3. **Household Lifecycle Dynamics:** Mature two-adult households drive over `57.8%` of volume and spend over `$85,000` on private labels.
+4. **Income-Driven Brand Elasticity:** Lower/middle-income tiers (`$15k–$75k`) show ~`30%` private-label share, dropping to `15.4%–16.6%` above `$175k`.
 
 ## Architecture Highlights
 
-- **102-Week Empirical Dataset**: Analyzes **299,787 transactions**, **158,567 baskets**, **2,498 households**, and **40,502 SKUs** from the Dunnhumby Complete Journey dataset (`$928,388.19` net sales, `15.18%` effective promo rate, `2,318` coupon redemptions).
-- **Private-Label vs. National-Brand Margin Analysis**: Segments department revenue, retail discounts, and coupon redemptions to quantify margin-expansion opportunities across staple categories.
-- **Demographic & Store Profiling**: Slices household spend by income tier, age group, and household type, alongside top-store promo intensity and market-basket lift pairs.
-- **Zero-Backend GitHub Pages Dashboard**: Pre-aggregated `docs/data/summary.json` (~26 KB) powers an instant-loading interactive dashboard with week-window and brand-focus filters.
+- **102-Week Empirical Dataset**: Analyzes **299,787 transactions**, **158,567 baskets**, **2,498 households**, and **40,502 SKUs** (`$928,388.19` net sales, `15.18%` effective promo rate, `2,318` coupon redemptions) from the sampled Dunnhumby dataset.
+- **Zero-Backend GitHub Pages Dashboard**: Pre-aggregated `docs/data/summary.json` (~26 KB) powers an instant-loading interactive Chart.js dashboard with week-window and brand-focus filters.
+
+## Data & Flow Diagrams
+
+### Data Schema (Dunnhumby Entities)
+
+```mermaid
+erDiagram
+  HOUSEHOLD ||--o{ TRANSACTION : places
+  PRODUCT ||--o{ TRANSACTION : sold_in
+  HOUSEHOLD ||--o{ CAMPAIGN_TARGET : receives
+  CAMPAIGN ||--o{ CAMPAIGN_TARGET : targets
+  CAMPAIGN ||--o{ COUPON_REDEMPTION : redeems
+  HOUSEHOLD ||--o{ COUPON_REDEMPTION : uses
+  TRANSACTION {
+    int household_key
+    bigint BASKET_ID
+    int PRODUCT_ID
+    int WEEK_NO
+    float SALES_VALUE
+    float RETAIL_DISC
+    float COUPON_DISC
+  }
+  PRODUCT {
+    int PRODUCT_ID
+    string DEPARTMENT
+    string BRAND
+    string COMMODITY_DESC
+  }
+  HOUSEHOLD {
+    int household_key
+    string INCOME_DESC
+    string AGE_DESC
+    string HOUSEHOLD_SIZE_DESC
+  }
+```
+
+### Analytics & Publishing Flow
+
+```mermaid
+flowchart LR
+  Raw["Dunnhumby CSV/JSON\n(data_json/)"] --> NB["Retail_Margin_Analysis_Pipeline.ipynb"]
+  Raw --> Agg["Aggregation Script\n(sampled subset)"]
+  Agg --> JSON["docs/data/summary.json\n(~26 KB)"]
+  JSON --> UI["docs/index.html\n(Chart.js + Tailwind)"]
+  UI --> GHA[".github/workflows/pages.yml"]
+  GHA --> Pages["GitHub Pages"]
+```
 
 ## Project Structure
 
 ```text
 .
-├── .github/workflows/
-│   └── pages.yml                                 # GitHub Pages deployment workflow
+├── .github/workflows/pages.yml                   # GitHub Pages deployment workflow
 ├── analysis_pipeline/
-│   ├── Retail_Margin_Analysis_Pipeline.ipynb     # End-to-end analysis notebook
-│   └── charts/                                   # 25 exported diagnostic PNG charts
+│   └── Retail_Margin_Analysis_Pipeline.ipynb     # End-to-end analysis notebook
 ├── docs/
 │   ├── data/summary.json                         # Pre-aggregated dashboard metrics
 │   ├── index.html                                # Interactive Chart.js dashboard
 │   └── README.md                                 # Full research report & findings
-└── Report.docx                                   # Formatted analysis report
+└── LICENSE
 ```
 
 ## Quick Start
@@ -46,10 +97,11 @@ Then visit `http://localhost:8080`.
 jupyter notebook analysis_pipeline/Retail_Margin_Analysis_Pipeline.ipynb
 ```
 
-## Entrypoints & Outputs
+## Known Limitations
 
-This is an analytics pipeline and static BI dashboard rather than an HTTP API service:
+- The published `docs/data/summary.json` is aggregated from the sampled `data_json/` subset (`product.json` does not cover every sold `PRODUCT_ID` in `transaction_data.json`), which is why `OTHER` / `Unknown` appears prominently in department/brand slices.
+- Static snapshot — no live POS streaming backend.
 
-- **Dashboard UI:** `docs/index.html` (deployed via `.github/workflows/pages.yml`)
-- **Aggregated Metrics Feed:** `docs/data/summary.json`
-- **Pipeline Notebook:** `analysis_pipeline/Retail_Margin_Analysis_Pipeline.ipynb`
+## License
+
+MIT License. See [LICENSE](LICENSE).
