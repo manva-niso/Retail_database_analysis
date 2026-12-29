@@ -20,9 +20,9 @@
       <div>
         <div class="flex items-center gap-2.5">
           <span class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-          <h1 class="text-lg font-semibold tracking-tight text-white">Avaloka — Full Dunnhumby Retail Margin Analytics</h1>
+          <h1 class="text-lg font-semibold tracking-tight text-white">Avaloka — Dunnhumby Retail Margin Analytics (299K Sample)</h1>
         </div>
-        <p class="mt-0.5 text-xs text-slate-400">2,595,732 Transactions · 102 Weeks · 100% Product Join Reconciled (0 Unmatched Rows)</p>
+        <p class="mt-0.5 text-xs text-slate-400">299,787 Transactions · 102 Weeks · Consistent Retail_Master_Data.csv Sample</p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <label class="text-xs text-slate-400">
@@ -55,7 +55,7 @@
         <button type="button" class="tab-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200" data-tab="promo" data-active="false">2. Promo &amp; Discount Lift</button>
         <button type="button" class="tab-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-slate-200" data-tab="customers" data-active="false">3. Customers &amp; Stores</button>
       </div>
-      <span class="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium text-emerald-300">Reconciled: 0 unmatched SKUs · Note: Dunnhumby omits COGS (revenue &amp; promo proxy)</span>
+      <span class="rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-medium text-amber-200">Consistent 299,787-row sample (898 unmatched rows) · Dunnhumby omits COGS (revenue &amp; promo proxy)</span>
     </div>
 
     <!-- KPI Row -->
@@ -68,7 +68,7 @@
           <div class="mb-3 flex items-center justify-between">
             <div>
               <h2 class="text-sm font-semibold text-white">Weekly Net Sales &amp; Discount Trajectory</h2>
-              <p class="text-xs text-slate-400">2,595,732 full transaction lines across 102 weeks</p>
+              <p class="text-xs text-slate-400">299,787 sample transaction lines across 102 weeks</p>
             </div>
             <span id="weekBadge" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300">102 weeks</span>
           </div>
@@ -76,7 +76,7 @@
         </div>
         <div class="card p-5">
           <div class="mb-3">
-            <h2 class="text-sm font-semibold text-white">Brand Mix (100% Matched)</h2>
+            <h2 class="text-sm font-semibold text-white">Brand Mix (Sample Revenue Share)</h2>
             <p class="text-xs text-slate-400">National (72.2%) vs. Private Label (27.8%)</p>
           </div>
           <div class="h-72"><canvas id="brandChart"></canvas></div>
@@ -86,7 +86,7 @@
       <section class="card p-5">
         <div class="mb-3">
           <h2 class="text-sm font-semibold text-white">Revenue Realization Bridge (Gross → Net)</h2>
-          <p class="text-xs text-slate-400">Reconciles Gross Shelf Value less Retail &amp; Coupon Discounts to Net Realized Sales (excl. $7,576 manufacturer-funded coupon match disc, not deducted from retailer net sales)</p>
+          <p class="text-xs text-slate-400">Reconciles Gross Shelf Value less Retail &amp; Coupon Discounts to Net Realized Sales (excl. $868 manufacturer-funded coupon match disc, not deducted from retailer net sales)</p>
         </div>
         <div class="h-64"><canvas id="bridgeChart"></canvas></div>
       </section>
@@ -98,7 +98,7 @@
         <div class="card p-5">
           <div class="mb-3">
             <h2 class="text-sm font-semibold text-white">Discount Depth vs. Avg Units per Line</h2>
-            <p class="text-xs text-slate-400">Unit velocity excl. KIOSK-GAS &amp; MISC SALES TRAN (non-unit quantities); sales include all 2.59M lines</p>
+            <p class="text-xs text-slate-400">Unit velocity excl. KIOSK-GAS &amp; MISC SALES TRAN (non-unit quantities); sales include all 299,787 sample lines</p>
           </div>
           <div class="h-72"><canvas id="depthChart"></canvas></div>
         </div>
@@ -254,7 +254,7 @@
         { label: 'Total Discounts', val: fmtUSD(sumRDisc + sumCDisc), sub: `${promoPct}% effective promo rate` },
         { label: 'Avg Basket Value', val: '$' + (sumSales / Math.max(1, sumBaskets)).toFixed(2), sub: `${fmtNum(DATA.kpis.transactions)} total lines` },
         { label: 'Households', val: fmtNum(DATA.kpis.households), sub: `${fmtNum(DATA.kpis.skus_sold)} active SKUs` },
-        { label: 'Private Label Share', val: `${privShare}%`, sub: '0 unmatched SKUs' },
+        { label: 'Private Label Share', val: `${privShare}%`, sub: `${fmtNum(DATA.kpis.unmatched_product_rows)} unmatched rows` },
         { label: 'Coupon Redemptions', val: fmtNum(DATA.kpis.coupon_redemptions), sub: `${fmtUSD(DATA.kpis.total_coupon_disc)} coupon disc` },
       ];
       document.getElementById('kpiGrid').innerHTML = kpis.map(k => `

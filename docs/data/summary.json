@@ -1,1457 +1,1445 @@
 {
-  "dataset_note": "Full Dunnhumby Complete Journey (Entire_dataset/*.csv) \u2014 100% product join reconciliation verified",
+  "dataset_note": "Consistent 299,787-row stratified sample (Retail_Master_Data.csv, 102 weeks, 158,567 baskets, 2,498 households, 12 SKUs). Dunnhumby omits COGS (revenue & promo proxy).",
+  "discount_depth_note": "avg_units_per_line and units exclude KIOSK-GAS and MISC SALES TRAN (non-unit quantities); sales, rows, and disc include all sample transactions.",
+  "price_elasticity_note": "Within-SKU fixed-effects log-log elasticity (d ln Q / d ln P) across SKU-weeks (>=4 weeks/SKU, excl. KIOSK-GAS & MISC SALES TRAN). Observational association, not causal proof.",
   "kpis": {
-    "transactions": 2595732,
-    "baskets": 276484,
-    "households": 2500,
-    "skus_sold": 92339,
-    "unmatched_product_rows": 0,
+    "transactions": 299787,
+    "baskets": 158567,
+    "households": 2498,
+    "skus_sold": 40502,
+    "unmatched_product_rows": 898,
     "total_weeks": 102,
-    "total_sales": 8057463.08,
-    "total_retail_disc": 1398351.9,
-    "total_coupon_disc": 42611.54,
-    "total_match_disc": 7575.81,
-    "gross_before_disc": 9498426.52,
-    "total_units": 260685622,
-    "avg_basket_value": 29.14,
-    "discount_rate_pct": 15.17,
+    "total_sales": 928388.19,
+    "total_retail_disc": 161181.78,
+    "total_coupon_disc": 5019.09,
+    "total_match_disc": 868.27,
+    "gross_before_disc": 1094589.06,
+    "total_units": 29991489,
+    "avg_basket_value": 5.85,
+    "discount_rate_pct": 15.18,
     "coupon_redemptions": 2318
   },
   "weekly": [
     {
       "week": 1,
-      "sales": 5211.16,
-      "retail_disc": 1037.25,
-      "coupon_disc": 16.74,
-      "units": 2353,
-      "baskets": 142
+      "sales": 624.1,
+      "retail_disc": 120.34,
+      "coupon_disc": 2.4,
+      "baskets": 95,
+      "units": 281
     },
     {
       "week": 2,
-      "sales": 10821.35,
-      "retail_disc": 2147.61,
-      "coupon_disc": 21.58,
-      "units": 7223,
-      "baskets": 324
+      "sales": 1244.83,
+      "retail_disc": 257.09,
+      "coupon_disc": 3.19,
+      "baskets": 203,
+      "units": 562
     },
     {
       "week": 3,
-      "sales": 13498.2,
-      "retail_disc": 2548.16,
-      "coupon_disc": 78.62,
-      "units": 57776,
-      "baskets": 482
+      "sales": 1651.56,
+      "retail_disc": 309.8,
+      "coupon_disc": 8.35,
+      "baskets": 289,
+      "units": 12758
     },
     {
       "week": 4,
-      "sales": 15965.99,
-      "retail_disc": 2883.95,
-      "coupon_disc": 77.99,
-      "units": 76865,
-      "baskets": 545
+      "sales": 1845.37,
+      "retail_disc": 313.96,
+      "coupon_disc": 7.1,
+      "baskets": 341,
+      "units": 764
     },
     {
       "week": 5,
-      "sales": 20139.82,
-      "retail_disc": 3962.06,
-      "coupon_disc": 83.36,
-      "units": 101706,
-      "baskets": 757
+      "sales": 2275.3,
+      "retail_disc": 425.75,
+      "coupon_disc": 8.9,
+      "baskets": 448,
+      "units": 11554
     },
     {
       "week": 6,
-      "sales": 24923.9,
-      "retail_disc": 5132.72,
-      "coupon_disc": 124.34,
-      "units": 111382,
-      "baskets": 861
+      "sales": 2842.77,
+      "retail_disc": 610.56,
+      "coupon_disc": 12.58,
+      "baskets": 512,
+      "units": 1347
     },
     {
       "week": 7,
-      "sales": 28073.97,
-      "retail_disc": 4771.35,
-      "coupon_disc": 111.02,
-      "units": 287419,
-      "baskets": 999
+      "sales": 3259.05,
+      "retail_disc": 552.58,
+      "coupon_disc": 28.19,
+      "baskets": 567,
+      "units": 75089
     },
     {
       "week": 8,
-      "sales": 31793.77,
-      "retail_disc": 5698.92,
-      "coupon_disc": 128.11,
-      "units": 625183,
-      "baskets": 1086
+      "sales": 3737.96,
+      "retail_disc": 578.64,
+      "coupon_disc": 28.91,
+      "baskets": 634,
+      "units": 94049
     },
     {
       "week": 9,
-      "sales": 31244.17,
-      "retail_disc": 5900.41,
-      "coupon_disc": 90.86,
-      "units": 843317,
-      "baskets": 1212
+      "sales": 3775.12,
+      "retail_disc": 663.22,
+      "coupon_disc": 11.89,
+      "baskets": 696,
+      "units": 138207
     },
     {
       "week": 10,
-      "sales": 42994.38,
-      "retail_disc": 8655.91,
-      "coupon_disc": 175.56,
-      "units": 1030528,
-      "baskets": 1553
+      "sales": 4947.75,
+      "retail_disc": 1015.27,
+      "coupon_disc": 16.3,
+      "baskets": 893,
+      "units": 169741
     },
     {
       "week": 11,
-      "sales": 51011.3,
-      "retail_disc": 8837.21,
-      "coupon_disc": 174.59,
-      "units": 1314261,
-      "baskets": 1823
+      "sales": 5686.84,
+      "retail_disc": 998.09,
+      "coupon_disc": 13.18,
+      "baskets": 1025,
+      "units": 89823
     },
     {
       "week": 12,
-      "sales": 53187.3,
-      "retail_disc": 10357.73,
-      "coupon_disc": 177.91,
-      "units": 1238197,
-      "baskets": 1926
+      "sales": 6085.9,
+      "retail_disc": 1277.33,
+      "coupon_disc": 12.24,
+      "baskets": 1085,
+      "units": 101968
     },
     {
       "week": 13,
-      "sales": 55203.01,
-      "retail_disc": 10504.25,
-      "coupon_disc": 164.78,
-      "units": 1576012,
-      "baskets": 2203
+      "sales": 6487.77,
+      "retail_disc": 1201.35,
+      "coupon_disc": 21.35,
+      "baskets": 1196,
+      "units": 244135
     },
     {
       "week": 14,
-      "sales": 62875.2,
-      "retail_disc": 13339.03,
-      "coupon_disc": 228.96,
-      "units": 1584240,
-      "baskets": 2433
+      "sales": 7291.53,
+      "retail_disc": 1583.49,
+      "coupon_disc": 16.74,
+      "baskets": 1370,
+      "units": 153724
     },
     {
       "week": 15,
-      "sales": 74261.29,
-      "retail_disc": 16038.85,
-      "coupon_disc": 791.34,
-      "units": 2075956,
-      "baskets": 2743
+      "sales": 8647.63,
+      "retail_disc": 1835.13,
+      "coupon_disc": 94.84,
+      "baskets": 1479,
+      "units": 276139
     },
     {
       "week": 16,
-      "sales": 79135.01,
-      "retail_disc": 14914.72,
-      "coupon_disc": 332.74,
-      "units": 1871636,
-      "baskets": 2840
+      "sales": 9302.87,
+      "retail_disc": 1769.21,
+      "coupon_disc": 41.97,
+      "baskets": 1662,
+      "units": 291081
     },
     {
       "week": 17,
-      "sales": 79556.35,
-      "retail_disc": 13862.11,
-      "coupon_disc": 234.68,
-      "units": 2179631,
-      "baskets": 3048
+      "sales": 9065.38,
+      "retail_disc": 1584.73,
+      "coupon_disc": 21.84,
+      "baskets": 1681,
+      "units": 229210
     },
     {
       "week": 18,
-      "sales": 75968.18,
-      "retail_disc": 13037.99,
-      "coupon_disc": 215.74,
-      "units": 2783326,
-      "baskets": 3080
+      "sales": 8555.45,
+      "retail_disc": 1468.23,
+      "coupon_disc": 42.69,
+      "baskets": 1639,
+      "units": 296400
     },
     {
       "week": 19,
-      "sales": 72536.88,
-      "retail_disc": 12466.1,
-      "coupon_disc": 247.97,
-      "units": 2512139,
-      "baskets": 2973
+      "sales": 8644.3,
+      "retail_disc": 1390.88,
+      "coupon_disc": 33.91,
+      "baskets": 1598,
+      "units": 358985
     },
     {
       "week": 20,
-      "sales": 86108.9,
-      "retail_disc": 16932.09,
-      "coupon_disc": 236.1,
-      "units": 2505747,
-      "baskets": 3091
+      "sales": 9610.41,
+      "retail_disc": 2012.08,
+      "coupon_disc": 22.79,
+      "baskets": 1733,
+      "units": 192226
     },
     {
       "week": 21,
-      "sales": 83262.33,
-      "retail_disc": 14294.23,
-      "coupon_disc": 323.79,
-      "units": 2987839,
-      "baskets": 2999
+      "sales": 9612.33,
+      "retail_disc": 1532.96,
+      "coupon_disc": 32.91,
+      "baskets": 1645,
+      "units": 332168
     },
     {
       "week": 22,
-      "sales": 79133.82,
-      "retail_disc": 13000.65,
-      "coupon_disc": 356.39,
-      "units": 3264640,
-      "baskets": 3092
+      "sales": 9037.7,
+      "retail_disc": 1497.76,
+      "coupon_disc": 40.04,
+      "baskets": 1635,
+      "units": 328275
     },
     {
       "week": 23,
-      "sales": 76069.35,
-      "retail_disc": 12541.63,
-      "coupon_disc": 290.58,
-      "units": 3042982,
-      "baskets": 2947
+      "sales": 8991.28,
+      "retail_disc": 1468.37,
+      "coupon_disc": 36.04,
+      "baskets": 1610,
+      "units": 381207
     },
     {
       "week": 24,
-      "sales": 88706.1,
-      "retail_disc": 16149.02,
-      "coupon_disc": 725.28,
-      "units": 3013648,
-      "baskets": 3112
+      "sales": 10134.3,
+      "retail_disc": 1931.78,
+      "coupon_disc": 117.21,
+      "baskets": 1708,
+      "units": 329675
     },
     {
       "week": 25,
-      "sales": 88926.82,
-      "retail_disc": 15142.77,
-      "coupon_disc": 420.56,
-      "units": 2855347,
-      "baskets": 3094
+      "sales": 10014.13,
+      "retail_disc": 1771.44,
+      "coupon_disc": 62.52,
+      "baskets": 1745,
+      "units": 197954
     },
     {
       "week": 26,
-      "sales": 79208.92,
-      "retail_disc": 13134.35,
-      "coupon_disc": 321.45,
-      "units": 2654824,
-      "baskets": 2891
+      "sales": 8741.85,
+      "retail_disc": 1390.69,
+      "coupon_disc": 36.33,
+      "baskets": 1624,
+      "units": 234374
     },
     {
       "week": 27,
-      "sales": 79909.08,
-      "retail_disc": 13706.61,
-      "coupon_disc": 356.1,
-      "units": 3085346,
-      "baskets": 2845
+      "sales": 8978.48,
+      "retail_disc": 1515.92,
+      "coupon_disc": 38.51,
+      "baskets": 1608,
+      "units": 271079
     },
     {
       "week": 28,
-      "sales": 78556.2,
-      "retail_disc": 12113.73,
-      "coupon_disc": 463.21,
-      "units": 2788588,
-      "baskets": 2783
+      "sales": 8947.18,
+      "retail_disc": 1337.84,
+      "coupon_disc": 36.87,
+      "baskets": 1552,
+      "units": 306533
     },
     {
       "week": 29,
-      "sales": 89026.98,
-      "retail_disc": 15728.39,
-      "coupon_disc": 502.0,
-      "units": 2713100,
-      "baskets": 2997
+      "sales": 10123.05,
+      "retail_disc": 1792.34,
+      "coupon_disc": 76.47,
+      "baskets": 1717,
+      "units": 271694
     },
     {
       "week": 30,
-      "sales": 80131.86,
-      "retail_disc": 13202.66,
-      "coupon_disc": 408.02,
-      "units": 2469511,
-      "baskets": 2894
+      "sales": 9077.57,
+      "retail_disc": 1534.55,
+      "coupon_disc": 42.09,
+      "baskets": 1617,
+      "units": 324782
     },
     {
       "week": 31,
-      "sales": 77643.88,
-      "retail_disc": 14743.45,
-      "coupon_disc": 475.2,
-      "units": 2694987,
-      "baskets": 2820
+      "sales": 8945.19,
+      "retail_disc": 1706.84,
+      "coupon_disc": 55.53,
+      "baskets": 1585,
+      "units": 341823
     },
     {
       "week": 32,
-      "sales": 76723.95,
-      "retail_disc": 12743.4,
-      "coupon_disc": 347.82,
-      "units": 2876995,
-      "baskets": 2910
+      "sales": 8953.29,
+      "retail_disc": 1534.76,
+      "coupon_disc": 49.42,
+      "baskets": 1620,
+      "units": 309631
     },
     {
       "week": 33,
-      "sales": 85802.29,
-      "retail_disc": 15343.91,
-      "coupon_disc": 429.16,
-      "units": 2814513,
-      "baskets": 2957
+      "sales": 9852.17,
+      "retail_disc": 1724.58,
+      "coupon_disc": 47.83,
+      "baskets": 1660,
+      "units": 335387
     },
     {
       "week": 34,
-      "sales": 81676.13,
-      "retail_disc": 15111.82,
-      "coupon_disc": 485.73,
-      "units": 2696345,
-      "baskets": 2871
+      "sales": 9372.44,
+      "retail_disc": 1747.91,
+      "coupon_disc": 41.89,
+      "baskets": 1667,
+      "units": 321974
     },
     {
       "week": 35,
-      "sales": 82983.83,
-      "retail_disc": 15104.99,
-      "coupon_disc": 532.7,
-      "units": 2804388,
-      "baskets": 2785
+      "sales": 9769.91,
+      "retail_disc": 1729.71,
+      "coupon_disc": 55.53,
+      "baskets": 1621,
+      "units": 334114
     },
     {
       "week": 36,
-      "sales": 84083.89,
-      "retail_disc": 14276.2,
-      "coupon_disc": 352.85,
-      "units": 2692308,
-      "baskets": 3022
+      "sales": 9813.88,
+      "retail_disc": 1735.19,
+      "coupon_disc": 46.05,
+      "baskets": 1730,
+      "units": 245124
     },
     {
       "week": 37,
-      "sales": 87324.25,
-      "retail_disc": 14846.54,
-      "coupon_disc": 385.36,
-      "units": 3119595,
-      "baskets": 2958
+      "sales": 9946.75,
+      "retail_disc": 1707.7,
+      "coupon_disc": 37.61,
+      "baskets": 1686,
+      "units": 263484
     },
     {
       "week": 38,
-      "sales": 90906.21,
-      "retail_disc": 15376.49,
-      "coupon_disc": 354.46,
-      "units": 2709754,
-      "baskets": 2894
+      "sales": 10531.85,
+      "retail_disc": 1829.72,
+      "coupon_disc": 51.54,
+      "baskets": 1749,
+      "units": 343568
     },
     {
       "week": 39,
-      "sales": 82427.45,
-      "retail_disc": 13708.19,
-      "coupon_disc": 297.92,
-      "units": 2576106,
-      "baskets": 2883
+      "sales": 9396.5,
+      "retail_disc": 1556.01,
+      "coupon_disc": 49.85,
+      "baskets": 1664,
+      "units": 171766
     },
     {
       "week": 40,
-      "sales": 89984.76,
-      "retail_disc": 14147.43,
-      "coupon_disc": 238.92,
-      "units": 2854702,
-      "baskets": 2794
+      "sales": 10222.26,
+      "retail_disc": 1660.68,
+      "coupon_disc": 25.63,
+      "baskets": 1631,
+      "units": 248920
     },
     {
       "week": 41,
-      "sales": 83638.59,
-      "retail_disc": 14269.53,
-      "coupon_disc": 291.6,
-      "units": 2266205,
-      "baskets": 2982
+      "sales": 9641.27,
+      "retail_disc": 1606.42,
+      "coupon_disc": 50.48,
+      "baskets": 1705,
+      "units": 291489
     },
     {
       "week": 42,
-      "sales": 93370.29,
-      "retail_disc": 15431.72,
-      "coupon_disc": 372.51,
-      "units": 2468022,
-      "baskets": 2919
+      "sales": 11256.63,
+      "retail_disc": 1906.43,
+      "coupon_disc": 36.55,
+      "baskets": 1758,
+      "units": 355031
     },
     {
       "week": 43,
-      "sales": 83953.87,
-      "retail_disc": 14418.59,
-      "coupon_disc": 358.35,
-      "units": 2747103,
-      "baskets": 2849
+      "sales": 9898.08,
+      "retail_disc": 1756.29,
+      "coupon_disc": 58.28,
+      "baskets": 1642,
+      "units": 411971
     },
     {
       "week": 44,
-      "sales": 83093.82,
-      "retail_disc": 15745.31,
-      "coupon_disc": 380.36,
-      "units": 2800609,
-      "baskets": 3001
+      "sales": 9675.85,
+      "retail_disc": 1797.67,
+      "coupon_disc": 38.17,
+      "baskets": 1765,
+      "units": 313435
     },
     {
       "week": 45,
-      "sales": 79682.33,
-      "retail_disc": 14525.61,
-      "coupon_disc": 538.12,
-      "units": 2976605,
-      "baskets": 2861
+      "sales": 8947.65,
+      "retail_disc": 1644.43,
+      "coupon_disc": 124.51,
+      "baskets": 1611,
+      "units": 383047
     },
     {
       "week": 46,
-      "sales": 95878.08,
-      "retail_disc": 15487.99,
-      "coupon_disc": 470.96,
-      "units": 2443253,
-      "baskets": 3086
+      "sales": 10812.01,
+      "retail_disc": 1742.45,
+      "coupon_disc": 55.28,
+      "baskets": 1848,
+      "units": 206630
     },
     {
       "week": 47,
-      "sales": 89835.46,
-      "retail_disc": 13827.9,
-      "coupon_disc": 461.21,
-      "units": 3021392,
-      "baskets": 2926
+      "sales": 10195.59,
+      "retail_disc": 1541.14,
+      "coupon_disc": 41.1,
+      "baskets": 1716,
+      "units": 316694
     },
     {
       "week": 48,
-      "sales": 80300.28,
-      "retail_disc": 13498.53,
-      "coupon_disc": 338.3,
-      "units": 2421972,
-      "baskets": 2866
+      "sales": 9509.43,
+      "retail_disc": 1659.16,
+      "coupon_disc": 43.09,
+      "baskets": 1653,
+      "units": 256085
     },
     {
       "week": 49,
-      "sales": 85805.5,
-      "retail_disc": 14660.08,
-      "coupon_disc": 385.59,
-      "units": 2699963,
-      "baskets": 2944
+      "sales": 9890.9,
+      "retail_disc": 1754.39,
+      "coupon_disc": 40.83,
+      "baskets": 1746,
+      "units": 358040
     },
     {
       "week": 50,
-      "sales": 90219.68,
-      "retail_disc": 15595.6,
-      "coupon_disc": 483.14,
-      "units": 2697752,
-      "baskets": 2932
+      "sales": 10207.31,
+      "retail_disc": 1805.99,
+      "coupon_disc": 58.24,
+      "baskets": 1710,
+      "units": 322703
     },
     {
       "week": 51,
-      "sales": 85529.53,
-      "retail_disc": 15135.23,
-      "coupon_disc": 454.7,
-      "units": 3162646,
-      "baskets": 2982
+      "sales": 9893.19,
+      "retail_disc": 1788.43,
+      "coupon_disc": 54.14,
+      "baskets": 1731,
+      "units": 451981
     },
     {
       "week": 52,
-      "sales": 84886.49,
-      "retail_disc": 15540.46,
-      "coupon_disc": 592.67,
-      "units": 2483245,
-      "baskets": 2939
+      "sales": 9823.0,
+      "retail_disc": 1769.97,
+      "coupon_disc": 54.87,
+      "baskets": 1741,
+      "units": 262164
     },
     {
       "week": 53,
-      "sales": 83239.75,
-      "retail_disc": 14859.27,
-      "coupon_disc": 485.24,
-      "units": 2664251,
-      "baskets": 2868
+      "sales": 9313.3,
+      "retail_disc": 1680.26,
+      "coupon_disc": 51.29,
+      "baskets": 1667,
+      "units": 276663
     },
     {
       "week": 54,
-      "sales": 87914.89,
-      "retail_disc": 15640.48,
-      "coupon_disc": 428.44,
-      "units": 2979977,
-      "baskets": 2932
+      "sales": 9784.14,
+      "retail_disc": 1781.92,
+      "coupon_disc": 61.53,
+      "baskets": 1687,
+      "units": 219071
     },
     {
       "week": 55,
-      "sales": 87062.48,
-      "retail_disc": 16732.43,
-      "coupon_disc": 551.48,
-      "units": 2802706,
-      "baskets": 3005
+      "sales": 9546.16,
+      "retail_disc": 1909.62,
+      "coupon_disc": 61.6,
+      "baskets": 1760,
+      "units": 207823
     },
     {
       "week": 56,
-      "sales": 89058.04,
-      "retail_disc": 15201.35,
-      "coupon_disc": 403.05,
-      "units": 2353151,
-      "baskets": 2963
+      "sales": 9986.65,
+      "retail_disc": 1835.05,
+      "coupon_disc": 44.26,
+      "baskets": 1747,
+      "units": 234914
     },
     {
       "week": 57,
-      "sales": 82604.91,
-      "retail_disc": 13603.55,
-      "coupon_disc": 333.54,
-      "units": 3025845,
-      "baskets": 2957
+      "sales": 9582.85,
+      "retail_disc": 1584.48,
+      "coupon_disc": 37.08,
+      "baskets": 1644,
+      "units": 311670
     },
     {
       "week": 58,
-      "sales": 83694.69,
-      "retail_disc": 13583.1,
-      "coupon_disc": 484.43,
-      "units": 3190113,
-      "baskets": 2859
+      "sales": 10181.25,
+      "retail_disc": 1524.39,
+      "coupon_disc": 38.63,
+      "baskets": 1614,
+      "units": 391154
     },
     {
       "week": 59,
-      "sales": 96701.23,
-      "retail_disc": 16050.95,
-      "coupon_disc": 456.92,
-      "units": 2791631,
-      "baskets": 3083
+      "sales": 11280.93,
+      "retail_disc": 1835.28,
+      "coupon_disc": 53.52,
+      "baskets": 1835,
+      "units": 457396
     },
     {
       "week": 60,
-      "sales": 90987.01,
-      "retail_disc": 15693.85,
-      "coupon_disc": 549.5,
-      "units": 2863362,
-      "baskets": 3142
+      "sales": 11313.7,
+      "retail_disc": 1811.02,
+      "coupon_disc": 52.56,
+      "baskets": 1789,
+      "units": 639516
     },
     {
       "week": 61,
-      "sales": 90585.63,
-      "retail_disc": 16590.89,
-      "coupon_disc": 500.26,
-      "units": 3236314,
-      "baskets": 3156
+      "sales": 10090.35,
+      "retail_disc": 1916.75,
+      "coupon_disc": 50.97,
+      "baskets": 1786,
+      "units": 232510
     },
     {
       "week": 62,
-      "sales": 88184.5,
-      "retail_disc": 17276.15,
-      "coupon_disc": 1029.57,
-      "units": 3073093,
-      "baskets": 3054
+      "sales": 9930.94,
+      "retail_disc": 1870.52,
+      "coupon_disc": 119.51,
+      "baskets": 1687,
+      "units": 332531
     },
     {
       "week": 63,
-      "sales": 92808.76,
-      "retail_disc": 16466.02,
-      "coupon_disc": 569.06,
-      "units": 2790902,
-      "baskets": 3107
+      "sales": 10751.81,
+      "retail_disc": 1901.9,
+      "coupon_disc": 91.16,
+      "baskets": 1770,
+      "units": 269591
     },
     {
       "week": 64,
-      "sales": 91182.23,
-      "retail_disc": 15847.9,
-      "coupon_disc": 441.42,
-      "units": 2733995,
-      "baskets": 3046
+      "sales": 10979.35,
+      "retail_disc": 1827.12,
+      "coupon_disc": 88.09,
+      "baskets": 1726,
+      "units": 389652
     },
     {
       "week": 65,
-      "sales": 87397.57,
-      "retail_disc": 13874.23,
-      "coupon_disc": 424.89,
-      "units": 2997460,
-      "baskets": 3067
+      "sales": 9564.2,
+      "retail_disc": 1641.48,
+      "coupon_disc": 43.52,
+      "baskets": 1742,
+      "units": 214145
     },
     {
       "week": 66,
-      "sales": 77688.26,
-      "retail_disc": 15074.65,
-      "coupon_disc": 332.81,
-      "units": 2740634,
-      "baskets": 2965
+      "sales": 9012.76,
+      "retail_disc": 1700.6,
+      "coupon_disc": 51.12,
+      "baskets": 1682,
+      "units": 357176
     },
     {
       "week": 67,
-      "sales": 90950.73,
-      "retail_disc": 20027.57,
-      "coupon_disc": 944.77,
-      "units": 3047158,
-      "baskets": 3079
+      "sales": 10658.86,
+      "retail_disc": 2249.86,
+      "coupon_disc": 102.45,
+      "baskets": 1738,
+      "units": 451280
     },
     {
       "week": 68,
-      "sales": 97967.05,
-      "retail_disc": 18356.47,
-      "coupon_disc": 507.28,
-      "units": 2657125,
-      "baskets": 3283
+      "sales": 11343.54,
+      "retail_disc": 2140.25,
+      "coupon_disc": 51.65,
+      "baskets": 1917,
+      "units": 267640
     },
     {
       "week": 69,
-      "sales": 86409.91,
-      "retail_disc": 13951.75,
-      "coupon_disc": 314.64,
-      "units": 3358606,
-      "baskets": 3033
+      "sales": 10036.11,
+      "retail_disc": 1551.55,
+      "coupon_disc": 39.83,
+      "baskets": 1714,
+      "units": 451211
     },
     {
       "week": 70,
-      "sales": 84986.99,
-      "retail_disc": 13965.26,
-      "coupon_disc": 367.81,
-      "units": 2884369,
-      "baskets": 3004
+      "sales": 10076.33,
+      "retail_disc": 1650.86,
+      "coupon_disc": 43.18,
+      "baskets": 1721,
+      "units": 406156
     },
     {
       "week": 71,
-      "sales": 83873.2,
-      "retail_disc": 14152.89,
-      "coupon_disc": 357.27,
-      "units": 3153519,
-      "baskets": 2991
+      "sales": 9585.35,
+      "retail_disc": 1686.06,
+      "coupon_disc": 47.5,
+      "baskets": 1662,
+      "units": 395041
     },
     {
       "week": 72,
-      "sales": 96930.47,
-      "retail_disc": 17460.65,
-      "coupon_disc": 381.96,
-      "units": 3056981,
-      "baskets": 3209
+      "sales": 11541.99,
+      "retail_disc": 2070.27,
+      "coupon_disc": 30.54,
+      "baskets": 1842,
+      "units": 317275
     },
     {
       "week": 73,
-      "sales": 87531.26,
-      "retail_disc": 15319.67,
-      "coupon_disc": 447.64,
-      "units": 3000658,
-      "baskets": 3052
+      "sales": 10440.95,
+      "retail_disc": 1817.33,
+      "coupon_disc": 54.52,
+      "baskets": 1741,
+      "units": 423485
     },
     {
       "week": 74,
-      "sales": 85641.31,
-      "retail_disc": 14035.37,
-      "coupon_disc": 491.17,
-      "units": 3355239,
-      "baskets": 2999
+      "sales": 9880.11,
+      "retail_disc": 1695.65,
+      "coupon_disc": 52.18,
+      "baskets": 1675,
+      "units": 348521
     },
     {
       "week": 75,
-      "sales": 83162.99,
-      "retail_disc": 13951.9,
-      "coupon_disc": 646.09,
-      "units": 3052247,
-      "baskets": 2978
+      "sales": 9871.99,
+      "retail_disc": 1607.88,
+      "coupon_disc": 47.84,
+      "baskets": 1683,
+      "units": 364159
     },
     {
       "week": 76,
-      "sales": 88851.4,
-      "retail_disc": 16676.73,
-      "coupon_disc": 987.84,
-      "units": 3469176,
-      "baskets": 2976
+      "sales": 9833.29,
+      "retail_disc": 1884.74,
+      "coupon_disc": 97.43,
+      "baskets": 1684,
+      "units": 306389
     },
     {
       "week": 77,
-      "sales": 92161.44,
-      "retail_disc": 15590.86,
-      "coupon_disc": 462.25,
-      "units": 3039743,
-      "baskets": 3004
+      "sales": 10918.6,
+      "retail_disc": 1797.8,
+      "coupon_disc": 51.03,
+      "baskets": 1748,
+      "units": 481425
     },
     {
       "week": 78,
-      "sales": 81102.03,
-      "retail_disc": 12666.02,
-      "coupon_disc": 504.75,
-      "units": 3020018,
-      "baskets": 2825
+      "sales": 9448.26,
+      "retail_disc": 1505.21,
+      "coupon_disc": 55.34,
+      "baskets": 1607,
+      "units": 422011
     },
     {
       "week": 79,
-      "sales": 82474.62,
-      "retail_disc": 15185.54,
-      "coupon_disc": 525.43,
-      "units": 3177047,
-      "baskets": 2943
+      "sales": 9868.06,
+      "retail_disc": 1798.53,
+      "coupon_disc": 80.0,
+      "baskets": 1691,
+      "units": 365832
     },
     {
       "week": 80,
-      "sales": 83203.75,
-      "retail_disc": 13091.29,
-      "coupon_disc": 523.09,
-      "units": 3077437,
-      "baskets": 3006
+      "sales": 9641.58,
+      "retail_disc": 1553.81,
+      "coupon_disc": 53.69,
+      "baskets": 1672,
+      "units": 278711
     },
     {
       "week": 81,
-      "sales": 90168.04,
-      "retail_disc": 14420.41,
-      "coupon_disc": 444.07,
-      "units": 3035145,
-      "baskets": 2988
+      "sales": 10320.88,
+      "retail_disc": 1580.85,
+      "coupon_disc": 54.75,
+      "baskets": 1713,
+      "units": 361540
     },
     {
       "week": 82,
-      "sales": 86945.12,
-      "retail_disc": 12930.78,
-      "coupon_disc": 459.09,
-      "units": 3398185,
-      "baskets": 3006
+      "sales": 9747.32,
+      "retail_disc": 1475.52,
+      "coupon_disc": 51.53,
+      "baskets": 1691,
+      "units": 358876
     },
     {
       "week": 83,
-      "sales": 83200.92,
-      "retail_disc": 12988.66,
-      "coupon_disc": 486.69,
-      "units": 3016883,
-      "baskets": 2945
+      "sales": 9280.1,
+      "retail_disc": 1473.14,
+      "coupon_disc": 50.24,
+      "baskets": 1681,
+      "units": 279748
     },
     {
       "week": 84,
-      "sales": 85936.42,
-      "retail_disc": 13879.76,
-      "coupon_disc": 526.64,
-      "units": 3258926,
-      "baskets": 2923
+      "sales": 9873.5,
+      "retail_disc": 1634.34,
+      "coupon_disc": 42.5,
+      "baskets": 1677,
+      "units": 258806
     },
     {
       "week": 85,
-      "sales": 97663.46,
-      "retail_disc": 17907.26,
-      "coupon_disc": 602.52,
-      "units": 2937584,
-      "baskets": 3132
+      "sales": 11355.54,
+      "retail_disc": 2047.14,
+      "coupon_disc": 56.08,
+      "baskets": 1847,
+      "units": 365005
     },
     {
       "week": 86,
-      "sales": 86445.24,
-      "retail_disc": 14226.87,
-      "coupon_disc": 646.79,
-      "units": 2991113,
-      "baskets": 2930
+      "sales": 9956.25,
+      "retail_disc": 1553.66,
+      "coupon_disc": 73.25,
+      "baskets": 1708,
+      "units": 368178
     },
     {
       "week": 87,
-      "sales": 91391.47,
-      "retail_disc": 15474.07,
-      "coupon_disc": 783.58,
-      "units": 3211839,
-      "baskets": 2909
+      "sales": 10780.41,
+      "retail_disc": 1724.08,
+      "coupon_disc": 68.99,
+      "baskets": 1669,
+      "units": 547843
     },
     {
       "week": 88,
-      "sales": 92469.59,
-      "retail_disc": 15720.78,
-      "coupon_disc": 484.52,
-      "units": 3013274,
-      "baskets": 3093
+      "sales": 10387.37,
+      "retail_disc": 1749.02,
+      "coupon_disc": 42.56,
+      "baskets": 1794,
+      "units": 300905
     },
     {
       "week": 89,
-      "sales": 90544.76,
-      "retail_disc": 14774.79,
-      "coupon_disc": 569.05,
-      "units": 3132647,
-      "baskets": 2893
+      "sales": 10443.99,
+      "retail_disc": 1739.8,
+      "coupon_disc": 79.31,
+      "baskets": 1670,
+      "units": 350679
     },
     {
       "week": 90,
-      "sales": 92939.24,
-      "retail_disc": 15653.23,
-      "coupon_disc": 569.48,
-      "units": 3092284,
-      "baskets": 2915
+      "sales": 10803.85,
+      "retail_disc": 1829.28,
+      "coupon_disc": 90.78,
+      "baskets": 1706,
+      "units": 318715
     },
     {
       "week": 91,
-      "sales": 86923.35,
-      "retail_disc": 14458.11,
-      "coupon_disc": 581.8,
-      "units": 2885318,
-      "baskets": 2933
+      "sales": 10201.11,
+      "retail_disc": 1581.15,
+      "coupon_disc": 63.28,
+      "baskets": 1668,
+      "units": 380314
     },
     {
       "week": 92,
-      "sales": 113192.87,
-      "retail_disc": 17986.6,
-      "coupon_disc": 508.14,
-      "units": 3016639,
-      "baskets": 3362
+      "sales": 12957.96,
+      "retail_disc": 1987.05,
+      "coupon_disc": 63.57,
+      "baskets": 2024,
+      "units": 416081
     },
     {
       "week": 93,
-      "sales": 80832.16,
-      "retail_disc": 14527.18,
-      "coupon_disc": 377.48,
-      "units": 2276049,
-      "baskets": 2547
+      "sales": 9109.39,
+      "retail_disc": 1663.0,
+      "coupon_disc": 56.48,
+      "baskets": 1516,
+      "units": 261478
     },
     {
       "week": 94,
-      "sales": 96964.24,
-      "retail_disc": 16688.48,
-      "coupon_disc": 373.4,
-      "units": 3146085,
-      "baskets": 3005
+      "sales": 11349.47,
+      "retail_disc": 1947.21,
+      "coupon_disc": 41.94,
+      "baskets": 1793,
+      "units": 409077
     },
     {
       "week": 95,
-      "sales": 88895.06,
-      "retail_disc": 16314.49,
-      "coupon_disc": 502.47,
-      "units": 2888494,
-      "baskets": 2878
+      "sales": 10406.71,
+      "retail_disc": 1900.0,
+      "coupon_disc": 54.12,
+      "baskets": 1684,
+      "units": 331331
     },
     {
       "week": 96,
-      "sales": 86810.11,
-      "retail_disc": 15039.48,
-      "coupon_disc": 407.59,
-      "units": 3021227,
-      "baskets": 2824
+      "sales": 9709.75,
+      "retail_disc": 1644.78,
+      "coupon_disc": 50.54,
+      "baskets": 1692,
+      "units": 408145
     },
     {
       "week": 97,
-      "sales": 88839.26,
-      "retail_disc": 17244.16,
-      "coupon_disc": 497.98,
-      "units": 3018875,
-      "baskets": 2913
+      "sales": 9954.5,
+      "retail_disc": 2067.18,
+      "coupon_disc": 43.73,
+      "baskets": 1722,
+      "units": 343834
     },
     {
       "week": 98,
-      "sales": 98949.62,
-      "retail_disc": 18163.62,
-      "coupon_disc": 613.65,
-      "units": 3300627,
-      "baskets": 3037
+      "sales": 11113.73,
+      "retail_disc": 2120.04,
+      "coupon_disc": 76.63,
+      "baskets": 1834,
+      "units": 298531
     },
     {
       "week": 99,
-      "sales": 101363.92,
-      "retail_disc": 14792.27,
-      "coupon_disc": 479.22,
-      "units": 2974164,
-      "baskets": 2851
+      "sales": 11907.76,
+      "retail_disc": 1733.36,
+      "coupon_disc": 72.85,
+      "baskets": 1774,
+      "units": 387380
     },
     {
       "week": 100,
-      "sales": 93063.1,
-      "retail_disc": 13457.67,
-      "coupon_disc": 464.25,
-      "units": 2361141,
-      "baskets": 2793
+      "sales": 10361.33,
+      "retail_disc": 1583.11,
+      "coupon_disc": 43.32,
+      "baskets": 1700,
+      "units": 222093
     },
     {
       "week": 101,
-      "sales": 84407.25,
-      "retail_disc": 13917.21,
-      "coupon_disc": 509.85,
-      "units": 3013834,
-      "baskets": 2682
+      "sales": 9479.24,
+      "retail_disc": 1517.45,
+      "coupon_disc": 52.62,
+      "baskets": 1570,
+      "units": 311950
     },
     {
       "week": 102,
-      "sales": 71968.63,
-      "retail_disc": 11277.8,
-      "coupon_disc": 362.68,
-      "units": 2413350,
-      "baskets": 2383
+      "sales": 8629.71,
+      "retail_disc": 1353.18,
+      "coupon_disc": 53.23,
+      "baskets": 1357,
+      "units": 337187
     }
   ],
   "discount_depth": [
     {
       "bucket": "0% (Full Price)",
-      "rows": 1276297,
-      "units": 1594883,
-      "units_all": 1711774,
-      "rows_excl_nonunit": 1271332,
-      "sales": 3948499.85,
+      "rows": 147395,
+      "units": 183779,
+      "units_all": 184426,
+      "rows_excl_nonunit": 146813,
+      "sales": 454471.22,
       "avg_units_per_line": 1.25,
       "disc": 0.0
     },
     {
       "bucket": "1\u201310%",
-      "rows": 170441,
-      "units": 193658,
-      "units_all": 257377637,
-      "rows_excl_nonunit": 147312,
-      "sales": 1088458.46,
-      "avg_units_per_line": 1.31,
-      "disc": 55394.56
+      "rows": 19562,
+      "units": 22270,
+      "units_all": 29611641,
+      "rows_excl_nonunit": 16910,
+      "sales": 125591.86,
+      "avg_units_per_line": 1.32,
+      "disc": 6361.2
     },
     {
       "bucket": "11\u201320%",
-      "rows": 321561,
-      "units": 410913,
-      "units_all": 411123,
-      "rows_excl_nonunit": 321553,
-      "sales": 979834.69,
+      "rows": 37360,
+      "units": 47835,
+      "units_all": 47835,
+      "rows_excl_nonunit": 37360,
+      "sales": 113036.17,
       "avg_units_per_line": 1.28,
-      "disc": 170145.97
+      "disc": 19656.53
     },
     {
       "bucket": "21\u201335%",
-      "rows": 446350,
-      "units": 582255,
-      "units_all": 582283,
-      "rows_excl_nonunit": 446347,
-      "sales": 1166393.02,
-      "avg_units_per_line": 1.3,
-      "disc": 436063.9
+      "rows": 51317,
+      "units": 67022,
+      "units_all": 67048,
+      "rows_excl_nonunit": 51315,
+      "sales": 133979.51,
+      "avg_units_per_line": 1.31,
+      "disc": 49989.11
     },
     {
       "bucket": "36\u201350%",
-      "rows": 302052,
-      "units": 454049,
-      "units_all": 459466,
-      "rows_excl_nonunit": 302050,
-      "sales": 711066.26,
-      "avg_units_per_line": 1.5,
-      "disc": 537891.83
+      "rows": 35150,
+      "units": 53044,
+      "units_all": 53044,
+      "rows_excl_nonunit": 35150,
+      "sales": 82837.71,
+      "avg_units_per_line": 1.51,
+      "disc": 62684.11
     },
     {
       "bucket": ">50%",
-      "rows": 79031,
-      "units": 114117,
-      "units_all": 143339,
-      "rows_excl_nonunit": 79029,
-      "sales": 163210.8,
-      "avg_units_per_line": 1.44,
-      "disc": 241467.18
+      "rows": 9003,
+      "units": 12884,
+      "units_all": 27495,
+      "rows_excl_nonunit": 9002,
+      "sales": 18471.72,
+      "avg_units_per_line": 1.43,
+      "disc": 27509.92
     }
   ],
   "departments": [
     {
       "dept": "GROCERY",
-      "sales": 4093814.14,
-      "units": 2194762,
-      "retail_disc": 817493.58,
-      "private_sales": 1105832.67,
-      "national_sales": 2987981.47
+      "sales": 471615.64,
+      "units": 253551,
+      "retail_disc": 93898.17,
+      "private_sales": 127290.48,
+      "national_sales": 344325.16
     },
     {
       "dept": "DRUG GM",
-      "sales": 1055358.03,
-      "units": 353844,
-      "retail_disc": 104772.13,
-      "private_sales": 99707.75,
-      "national_sales": 955650.28
+      "sales": 122449.5,
+      "units": 40840,
+      "retail_disc": 12126.62,
+      "private_sales": 11580.24,
+      "national_sales": 110869.26
     },
     {
       "dept": "PRODUCE",
-      "sales": 557452.11,
-      "units": 319993,
-      "retail_disc": 68385.25,
-      "private_sales": 75392.4,
-      "national_sales": 482059.71
+      "sales": 64476.58,
+      "units": 36774,
+      "retail_disc": 7914.18,
+      "private_sales": 8958.57,
+      "national_sales": 55518.01
     },
     {
       "dept": "MEAT",
-      "sales": 548786.81,
-      "units": 119113,
-      "retail_disc": 176692.68,
-      "private_sales": 27193.31,
-      "national_sales": 521593.5
+      "sales": 62620.22,
+      "units": 13761,
+      "retail_disc": 20398.42,
+      "private_sales": 3128.75,
+      "national_sales": 59491.47
     },
     {
       "dept": "KIOSK-GAS",
-      "sales": 544222.28,
-      "units": 221254887,
-      "retail_disc": 17225.44,
-      "private_sales": 544222.28,
+      "sales": 62549.71,
+      "units": 25476602,
+      "retail_disc": 1977.6,
+      "private_sales": 62549.71,
       "national_sales": 0.0
     },
     {
       "dept": "MEAT-PCKGD",
-      "sales": 412436.77,
-      "units": 148148,
-      "retail_disc": 119455.83,
-      "private_sales": 93376.89,
-      "national_sales": 319059.88
+      "sales": 48062.77,
+      "units": 17331,
+      "retail_disc": 13808.82,
+      "private_sales": 11027.92,
+      "national_sales": 37034.85
     },
     {
       "dept": "DELI",
-      "sales": 260866.51,
-      "units": 67026,
-      "retail_disc": 22481.21,
-      "private_sales": 60408.05,
-      "national_sales": 200458.46
-    },
-    {
-      "dept": "PASTRY",
-      "sales": 121739.86,
-      "units": 49820,
-      "retail_disc": 17578.39,
-      "private_sales": 62769.64,
-      "national_sales": 58970.22
+      "sales": 29880.37,
+      "units": 7755,
+      "retail_disc": 2623.64,
+      "private_sales": 6836.19,
+      "national_sales": 23044.18
     },
     {
       "dept": "MISC SALES TRAN",
-      "sales": 119960.04,
-      "units": 36080860,
-      "retail_disc": 3035.69,
-      "private_sales": 114269.86,
-      "national_sales": 5690.18
+      "sales": 14194.9,
+      "units": 4128053,
+      "retail_disc": 341.6,
+      "private_sales": 13576.92,
+      "national_sales": 617.98
+    },
+    {
+      "dept": "PASTRY",
+      "sales": 13876.18,
+      "units": 5745,
+      "retail_disc": 2062.81,
+      "private_sales": 7112.89,
+      "national_sales": 6763.29
     },
     {
       "dept": "NUTRITION",
-      "sales": 97669.04,
-      "units": 43253,
-      "retail_disc": 12202.43,
-      "private_sales": 8232.78,
-      "national_sales": 89436.26
+      "sales": 10970.62,
+      "units": 4924,
+      "retail_disc": 1381.13,
+      "private_sales": 998.25,
+      "national_sales": 9972.37
     },
     {
       "dept": "SEAFOOD-PCKGD",
-      "sales": 63093.62,
-      "units": 14003,
-      "retail_disc": 21385.57,
-      "private_sales": 39469.91,
-      "national_sales": 23623.71
+      "sales": 7397.2,
+      "units": 1617,
+      "retail_disc": 2583.55,
+      "private_sales": 4623.78,
+      "national_sales": 2773.42
     },
     {
       "dept": "FLORAL",
-      "sales": 39653.34,
-      "units": 5586,
-      "retail_disc": 1120.14,
-      "private_sales": 3136.88,
-      "national_sales": 36516.46
+      "sales": 4078.71,
+      "units": 609,
+      "retail_disc": 68.18,
+      "private_sales": 374.33,
+      "national_sales": 3704.38
     },
     {
       "dept": "COSMETICS",
-      "sales": 32360.37,
-      "units": 7984,
-      "retail_disc": 7133.86,
-      "private_sales": 1857.31,
-      "national_sales": 30503.06
+      "sales": 3623.16,
+      "units": 918,
+      "retail_disc": 872.7,
+      "private_sales": 175.9,
+      "national_sales": 3447.26
     },
     {
       "dept": "SALAD BAR",
-      "sales": 30953.3,
-      "units": 10659,
-      "retail_disc": 881.09,
-      "private_sales": 74.47,
-      "national_sales": 30878.83
+      "sales": 3609.74,
+      "units": 1242,
+      "retail_disc": 105.95,
+      "private_sales": 13.84,
+      "national_sales": 3595.9
     }
   ],
   "brands": [
     {
       "brand": "National",
-      "sales": 5820201.75,
-      "units": 2401851,
-      "retail_disc": 1058820.26
+      "sales": 669951.33,
+      "units": 277704,
+      "retail_disc": 122029.87
     },
     {
       "brand": "Private",
-      "sales": 2237261.33,
-      "units": 258283771,
-      "retail_disc": 339531.64
+      "sales": 258436.86,
+      "units": 29713785,
+      "retail_disc": 39151.91
     }
   ],
   "campaigns": [
     {
       "type": "TypeA",
       "campaigns": 5,
-      "targeted_households": 1513,
+      "households_targeted": 1513,
       "redemptions": 1791
     },
     {
       "type": "TypeB",
       "campaigns": 19,
-      "targeted_households": 1023,
+      "households_targeted": 1023,
       "redemptions": 454
     },
     {
       "type": "TypeC",
       "campaigns": 6,
-      "targeted_households": 397,
+      "households_targeted": 397,
       "redemptions": 73
     }
   ],
   "income_demographics": [
     {
-      "income": "50-74K",
-      "households": 192,
-      "sales": 1094852.1,
-      "avg_spend": 5702.35
-    },
-    {
-      "income": "35-49K",
-      "households": 172,
-      "sales": 825945.47,
-      "avg_spend": 4802.01
-    },
-    {
-      "income": "75-99K",
-      "households": 96,
-      "sales": 558962.9,
-      "avg_spend": 5822.53
-    },
-    {
-      "income": "25-34K",
-      "households": 77,
-      "sales": 380231.38,
-      "avg_spend": 4938.07
-    },
-    {
-      "income": "Under 15K",
-      "households": 61,
-      "sales": 339136.3,
-      "avg_spend": 5559.61
-    },
-    {
-      "income": "15-24K",
-      "households": 74,
-      "sales": 303187.2,
-      "avg_spend": 4097.12
+      "income": "100-124K",
+      "households": 34,
+      "sales": 23123.88,
+      "avg_spend": 680.11
     },
     {
       "income": "125-149K",
       "households": 38,
-      "sales": 300658.1,
-      "avg_spend": 7912.06
+      "sales": 34509.42,
+      "avg_spend": 908.14
+    },
+    {
+      "income": "15-24K",
+      "households": 74,
+      "sales": 35067.57,
+      "avg_spend": 473.89
     },
     {
       "income": "150-174K",
       "households": 30,
-      "sales": 251845.22,
-      "avg_spend": 8394.84
-    },
-    {
-      "income": "100-124K",
-      "households": 34,
-      "sales": 201543.17,
-      "avg_spend": 5927.74
-    },
-    {
-      "income": "250K+",
-      "households": 11,
-      "sales": 118688.9,
-      "avg_spend": 10789.9
+      "sales": 28011.93,
+      "avg_spend": 933.73
     },
     {
       "income": "175-199K",
       "households": 11,
-      "sales": 94033.09,
-      "avg_spend": 8548.46
+      "sales": 11182.05,
+      "avg_spend": 1016.55
     },
     {
       "income": "200-249K",
       "households": 5,
-      "sales": 28632.43,
-      "avg_spend": 5726.49
+      "sales": 3181.49,
+      "avg_spend": 636.3
+    },
+    {
+      "income": "25-34K",
+      "households": 77,
+      "sales": 43805.99,
+      "avg_spend": 568.91
+    },
+    {
+      "income": "250K+",
+      "households": 11,
+      "sales": 13571.48,
+      "avg_spend": 1233.77
+    },
+    {
+      "income": "35-49K",
+      "households": 172,
+      "sales": 95861.92,
+      "avg_spend": 557.34
+    },
+    {
+      "income": "50-74K",
+      "households": 192,
+      "sales": 125445.75,
+      "avg_spend": 653.36
+    },
+    {
+      "income": "75-99K",
+      "households": 96,
+      "sales": 64953.69,
+      "avg_spend": 676.6
+    },
+    {
+      "income": "Under 15K",
+      "households": 61,
+      "sales": 38559.18,
+      "avg_spend": 632.12
     }
   ],
   "age_demographics": [
     {
       "age": "19-24",
       "households": 46,
-      "sales": 216583.02,
-      "avg_spend": 4708.33
+      "sales": 24531.84,
+      "avg_spend": 533.3
     },
     {
       "age": "25-34",
       "households": 142,
-      "sales": 777936.25,
-      "avg_spend": 5478.42
+      "sales": 89902.73,
+      "avg_spend": 633.12
     },
     {
       "age": "35-44",
       "households": 194,
-      "sales": 1242146.79,
-      "avg_spend": 6402.82
+      "sales": 143547.76,
+      "avg_spend": 739.94
     },
     {
       "age": "45-54",
       "households": 288,
-      "sales": 1657467.05,
-      "avg_spend": 5755.09
+      "sales": 190298.06,
+      "avg_spend": 660.76
     },
     {
       "age": "55-64",
       "households": 59,
-      "sales": 298229.02,
-      "avg_spend": 5054.73
+      "sales": 33535.07,
+      "avg_spend": 568.39
     },
     {
       "age": "65+",
       "households": 72,
-      "sales": 305354.13,
-      "avg_spend": 4241.03
+      "sales": 35458.89,
+      "avg_spend": 492.48
     }
   ],
   "top_stores": [
     {
-      "store_id": "367",
-      "sales": 267614.34,
-      "baskets": 7724,
-      "units": 12743472,
-      "retail_disc": 33588.38
+      "store_id": 367,
+      "sales": 30436.58,
+      "baskets": 4473,
+      "discount_rate_pct": 11.04
     },
     {
-      "store_id": "406",
-      "sales": 216781.77,
-      "baskets": 5422,
-      "units": 16044214,
-      "retail_disc": 29704.88
+      "store_id": 406,
+      "sales": 24773.88,
+      "baskets": 3003,
+      "discount_rate_pct": 12.26
     },
     {
-      "store_id": "361",
-      "sales": 144698.85,
-      "baskets": 5146,
-      "units": 9012499,
-      "retail_disc": 21779.14
+      "store_id": 361,
+      "sales": 16561.15,
+      "baskets": 2376,
+      "discount_rate_pct": 13.94
     },
     {
-      "store_id": "429",
-      "sales": 142391.01,
-      "baskets": 3883,
-      "units": 16860489,
-      "retail_disc": 16975.6
+      "store_id": 429,
+      "sales": 16110.77,
+      "baskets": 1883,
+      "discount_rate_pct": 10.67
     },
     {
-      "store_id": "343",
-      "sales": 140455.75,
-      "baskets": 5141,
-      "units": 9582406,
-      "retail_disc": 22841.04
+      "store_id": 356,
+      "sales": 15965.24,
+      "baskets": 2788,
+      "discount_rate_pct": 16.35
     },
     {
-      "store_id": "356",
-      "sales": 137588.68,
-      "baskets": 4266,
-      "units": 64388,
-      "retail_disc": 26488.14
+      "store_id": 343,
+      "sales": 15820.39,
+      "baskets": 2685,
+      "discount_rate_pct": 13.77
     },
     {
-      "store_id": "381",
-      "sales": 132488.15,
-      "baskets": 5047,
-      "units": 62238,
-      "retail_disc": 24871.98
+      "store_id": 381,
+      "sales": 15311.83,
+      "baskets": 2914,
+      "discount_rate_pct": 16.1
     },
     {
-      "store_id": "375",
-      "sales": 130396.51,
-      "baskets": 4110,
-      "units": 14993687,
-      "retail_disc": 14908.81
+      "store_id": 375,
+      "sales": 15025.18,
+      "baskets": 1976,
+      "discount_rate_pct": 9.94
     },
     {
-      "store_id": "292",
-      "sales": 130005.18,
-      "baskets": 3975,
-      "units": 61243,
-      "retail_disc": 27105.48
+      "store_id": 292,
+      "sales": 14593.06,
+      "baskets": 2652,
+      "discount_rate_pct": 17.35
     },
     {
-      "store_id": "31782",
-      "sales": 121726.54,
-      "baskets": 4496,
-      "units": 53296,
-      "retail_disc": 21972.53
+      "store_id": 31782,
+      "sales": 13944.0,
+      "baskets": 2374,
+      "discount_rate_pct": 14.6
     },
     {
-      "store_id": "319",
-      "sales": 117782.21,
-      "baskets": 4555,
-      "units": 8515166,
-      "retail_disc": 16609.91
+      "store_id": 321,
+      "sales": 13793.0,
+      "baskets": 2273,
+      "discount_rate_pct": 13.6
     },
     {
-      "store_id": "321",
-      "sales": 117337.37,
-      "baskets": 4366,
-      "units": 7719963,
-      "retail_disc": 19490.1
+      "store_id": 369,
+      "sales": 13755.86,
+      "baskets": 1809,
+      "discount_rate_pct": 9.98
     }
   ],
   "top_commodities": [
     {
       "commodity": "COUPON/MISC ITEMS",
       "dept": "KIOSK-GAS",
-      "sales": 639878.56,
-      "units": 257218037,
-      "retail_disc": 20261.85
+      "sales": 59297.54,
+      "retail_disc": 1977.6,
+      "units": 25476408
     },
     {
       "commodity": "SOFT DRINKS",
       "dept": "GROCERY",
-      "sales": 327647.3,
-      "units": 160637,
-      "retail_disc": 107782.46
+      "sales": 37623.71,
+      "retail_disc": 12129.22,
+      "units": 18431
     },
     {
       "commodity": "BEEF",
       "dept": "MEAT",
-      "sales": 312103.22,
-      "units": 65576,
-      "retail_disc": 64773.85
+      "sales": 36394.53,
+      "retail_disc": 7850.31,
+      "units": 7770
     },
     {
       "commodity": "FLUID MILK PRODUCTS",
       "dept": "GROCERY",
-      "sales": 205356.05,
-      "units": 116192,
-      "retail_disc": 46934.89
+      "sales": 23881.3,
+      "retail_disc": 5439.73,
+      "units": 13497
     },
     {
       "commodity": "CHEESE",
       "dept": "GROCERY",
-      "sales": 189528.18,
-      "units": 96402,
-      "retail_disc": 50469.57
+      "sales": 22157.28,
+      "retail_disc": 5838.95,
+      "units": 11184
     },
     {
       "commodity": "FRZN MEAT/MEAT DINNERS",
       "dept": "GROCERY",
-      "sales": 160517.17,
-      "units": 79391,
-      "retail_disc": 46705.67
-    },
-    {
-      "commodity": "BAG SNACKS",
-      "dept": "GROCERY",
-      "sales": 148375.16,
-      "units": 80824,
-      "retail_disc": 21691.71
-    },
-    {
-      "commodity": "BEERS/ALES",
-      "dept": "GROCERY",
-      "sales": 147344.45,
-      "units": 19863,
-      "retail_disc": 111.37
+      "sales": 18490.51,
+      "retail_disc": 5292.85,
+      "units": 9105
     },
     {
       "commodity": "FROZEN PIZZA",
       "dept": "GROCERY",
-      "sales": 146037.25,
-      "units": 67225,
-      "retail_disc": 31496.63
+      "sales": 17174.93,
+      "retail_disc": 3608.51,
+      "units": 7832
+    },
+    {
+      "commodity": "BAG SNACKS",
+      "dept": "GROCERY",
+      "sales": 17068.23,
+      "retail_disc": 2444.5,
+      "units": 9359
+    },
+    {
+      "commodity": "BEERS/ALES",
+      "dept": "GROCERY",
+      "sales": 16909.71,
+      "retail_disc": 10.5,
+      "units": 2300
     },
     {
       "commodity": "BAKED BREAD/BUNS/ROLLS",
       "dept": "GROCERY",
-      "sales": 145930.85,
-      "units": 99713,
-      "retail_disc": 36757.43
+      "sales": 16851.17,
+      "retail_disc": 4223.88,
+      "units": 11571
+    },
+    {
+      "commodity": "COUPON/MISC ITEMS",
+      "dept": "MISC SALES TRAN",
+      "sales": 14194.9,
+      "retail_disc": 341.6,
+      "units": 4128053
     },
     {
       "commodity": "COLD CEREAL",
       "dept": "GROCERY",
-      "sales": 111702.42,
-      "units": 41303,
-      "retail_disc": 25094.75
+      "sales": 12776.23,
+      "retail_disc": 2850.53,
+      "units": 4712
     },
     {
       "commodity": "DELI MEATS",
       "dept": "DELI",
-      "sales": 106539.94,
-      "units": 26186,
-      "retail_disc": 8843.59
+      "sales": 12317.43,
+      "retail_disc": 1053.12,
+      "units": 3036
     },
     {
       "commodity": "CIGARETTES",
       "dept": "DRUG GM",
-      "sales": 96387.83,
-      "units": 16842,
-      "retail_disc": 12.37
-    },
-    {
-      "commodity": "CHICKEN",
-      "dept": "MEAT",
-      "sales": 94342.85,
-      "units": 26042,
-      "retail_disc": 59750.39
+      "sales": 11424.67,
+      "retail_disc": 1.2,
+      "units": 1953
     },
     {
       "commodity": "LUNCHMEAT",
       "dept": "MEAT-PCKGD",
-      "sales": 93066.44,
-      "units": 46291,
-      "retail_disc": 23306.65
+      "sales": 10938.84,
+      "retail_disc": 2645.33,
+      "units": 5443
     }
   ],
-  "discount_depth_note": "avg_units_per_line and units exclude KIOSK-GAS and MISC SALES TRAN (non-unit/fractional quantities); sales, rows, and disc include all 2,595,732 transactions.",
   "price_elasticity": [
     {
       "dept": "GROCERY",
-      "elasticity": -0.993,
-      "r2_within": 0.065,
-      "n_sku_weeks": 632169,
-      "n_skus": 18551,
-      "full_price_avg_units": 1.31,
+      "elasticity": -0.492,
+      "r2_within": 0.031,
+      "n_sku_weeks": 123070,
+      "n_skus": 9056,
+      "full_price_avg_units": 1.3,
       "promo_avg_units": 1.36,
-      "promo_unit_lift_pct": 3.8
+      "promo_unit_lift_pct": 4.2
     },
     {
       "dept": "DRUG GM",
-      "elasticity": -0.482,
-      "r2_within": 0.04,
-      "n_sku_weeks": 132218,
-      "n_skus": 8683,
+      "elasticity": -0.4,
+      "r2_within": 0.041,
+      "n_sku_weeks": 12977,
+      "n_skus": 1509,
       "full_price_avg_units": 1.2,
-      "promo_avg_units": 1.46,
-      "promo_unit_lift_pct": 21.0
+      "promo_avg_units": 1.43,
+      "promo_unit_lift_pct": 19.0
     },
     {
       "dept": "PRODUCE",
-      "elasticity": -0.3,
-      "r2_within": 0.013,
-      "n_sku_weeks": 38344,
-      "n_skus": 1309,
+      "elasticity": -0.182,
+      "r2_within": 0.01,
+      "n_sku_weeks": 11782,
+      "n_skus": 520,
       "full_price_avg_units": 1.22,
-      "promo_avg_units": 1.33,
-      "promo_unit_lift_pct": 8.7
+      "promo_avg_units": 1.34,
+      "promo_unit_lift_pct": 10.0
     },
     {
       "dept": "MEAT",
-      "elasticity": -0.549,
-      "r2_within": 0.045,
-      "n_sku_weeks": 22565,
-      "n_skus": 1082,
+      "elasticity": -0.411,
+      "r2_within": 0.035,
+      "n_sku_weeks": 5211,
+      "n_skus": 317,
       "full_price_avg_units": 1.25,
-      "promo_avg_units": 1.43,
-      "promo_unit_lift_pct": 14.4
+      "promo_avg_units": 1.45,
+      "promo_unit_lift_pct": 15.2
     },
     {
       "dept": "MEAT-PCKGD",
-      "elasticity": -1.72,
-      "r2_within": 0.189,
-      "n_sku_weeks": 41274,
-      "n_skus": 961,
-      "full_price_avg_units": 1.2,
-      "promo_avg_units": 1.41,
-      "promo_unit_lift_pct": 17.7
+      "elasticity": -0.858,
+      "r2_within": 0.127,
+      "n_sku_weeks": 9117,
+      "n_skus": 602,
+      "full_price_avg_units": 1.19,
+      "promo_avg_units": 1.43,
+      "promo_unit_lift_pct": 20.6
     },
     {
       "dept": "DELI",
-      "elasticity": -0.064,
-      "r2_within": 0.001,
-      "n_sku_weeks": 21937,
-      "n_skus": 837,
-      "full_price_avg_units": 1.08,
-      "promo_avg_units": 1.06,
-      "promo_unit_lift_pct": -1.5
+      "elasticity": -0.013,
+      "r2_within": 0.0,
+      "n_sku_weeks": 4026,
+      "n_skus": 279,
+      "full_price_avg_units": 1.07,
+      "promo_avg_units": 1.07,
+      "promo_unit_lift_pct": -0.7
     },
     {
       "dept": "PASTRY",
-      "elasticity": -0.501,
-      "r2_within": 0.036,
-      "n_sku_weeks": 14407,
-      "n_skus": 631,
+      "elasticity": -0.207,
+      "r2_within": 0.014,
+      "n_sku_weeks": 2158,
+      "n_skus": 168,
       "full_price_avg_units": 1.36,
-      "promo_avg_units": 1.23,
-      "promo_unit_lift_pct": -9.4
+      "promo_avg_units": 1.22,
+      "promo_unit_lift_pct": -10.2
     },
     {
       "dept": "NUTRITION",
-      "elasticity": -0.621,
-      "r2_within": 0.04,
-      "n_sku_weeks": 21563,
-      "n_skus": 1374,
+      "elasticity": -0.42,
+      "r2_within": 0.029,
+      "n_sku_weeks": 1863,
+      "n_skus": 262,
       "full_price_avg_units": 1.26,
-      "promo_avg_units": 1.45,
-      "promo_unit_lift_pct": 14.9
+      "promo_avg_units": 1.42,
+      "promo_unit_lift_pct": 12.6
     },
     {
       "dept": "SEAFOOD-PCKGD",
-      "elasticity": -0.828,
-      "r2_within": 0.098,
-      "n_sku_weeks": 6551,
-      "n_skus": 295,
-      "full_price_avg_units": 1.14,
-      "promo_avg_units": 1.32,
-      "promo_unit_lift_pct": 16.1
+      "elasticity": -0.459,
+      "r2_within": 0.058,
+      "n_sku_weeks": 808,
+      "n_skus": 99,
+      "full_price_avg_units": 1.13,
+      "promo_avg_units": 1.34,
+      "promo_unit_lift_pct": 18.8
     },
     {
       "dept": "FLORAL",
-      "elasticity": -0.111,
-      "r2_within": 0.007,
-      "n_sku_weeks": 1370,
-      "n_skus": 100,
-      "full_price_avg_units": 1.24,
-      "promo_avg_units": 1.51,
-      "promo_unit_lift_pct": 22.1
+      "elasticity": -0.143,
+      "r2_within": 0.04,
+      "n_sku_weeks": 142,
+      "n_skus": 12,
+      "full_price_avg_units": 1.21,
+      "promo_avg_units": 1.43,
+      "promo_unit_lift_pct": 17.9
     }
-  ],
-  "price_elasticity_note": "Within-SKU fixed-effects log-log elasticity (d ln Q / d ln P) across SKU-weeks (>=4 weeks, excl. KIOSK-GAS & MISC SALES TRAN). Observational revenue/unit proxy; Dunnhumby omits COGS and shelf-price endogeneity controls."
+  ]
 }
