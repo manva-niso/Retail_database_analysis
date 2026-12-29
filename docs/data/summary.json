@@ -1350,5 +1350,108 @@
       "retail_disc": 23306.65
     }
   ],
-  "discount_depth_note": "avg_units_per_line and units exclude KIOSK-GAS and MISC SALES TRAN (non-unit/fractional quantities); sales, rows, and disc include all 2,595,732 transactions."
+  "discount_depth_note": "avg_units_per_line and units exclude KIOSK-GAS and MISC SALES TRAN (non-unit/fractional quantities); sales, rows, and disc include all 2,595,732 transactions.",
+  "price_elasticity": [
+    {
+      "dept": "GROCERY",
+      "elasticity": -0.993,
+      "r2_within": 0.065,
+      "n_sku_weeks": 632169,
+      "n_skus": 18551,
+      "full_price_avg_units": 1.31,
+      "promo_avg_units": 1.36,
+      "promo_unit_lift_pct": 3.8
+    },
+    {
+      "dept": "DRUG GM",
+      "elasticity": -0.482,
+      "r2_within": 0.04,
+      "n_sku_weeks": 132218,
+      "n_skus": 8683,
+      "full_price_avg_units": 1.2,
+      "promo_avg_units": 1.46,
+      "promo_unit_lift_pct": 21.0
+    },
+    {
+      "dept": "PRODUCE",
+      "elasticity": -0.3,
+      "r2_within": 0.013,
+      "n_sku_weeks": 38344,
+      "n_skus": 1309,
+      "full_price_avg_units": 1.22,
+      "promo_avg_units": 1.33,
+      "promo_unit_lift_pct": 8.7
+    },
+    {
+      "dept": "MEAT",
+      "elasticity": -0.549,
+      "r2_within": 0.045,
+      "n_sku_weeks": 22565,
+      "n_skus": 1082,
+      "full_price_avg_units": 1.25,
+      "promo_avg_units": 1.43,
+      "promo_unit_lift_pct": 14.4
+    },
+    {
+      "dept": "MEAT-PCKGD",
+      "elasticity": -1.72,
+      "r2_within": 0.189,
+      "n_sku_weeks": 41274,
+      "n_skus": 961,
+      "full_price_avg_units": 1.2,
+      "promo_avg_units": 1.41,
+      "promo_unit_lift_pct": 17.7
+    },
+    {
+      "dept": "DELI",
+      "elasticity": -0.064,
+      "r2_within": 0.001,
+      "n_sku_weeks": 21937,
+      "n_skus": 837,
+      "full_price_avg_units": 1.08,
+      "promo_avg_units": 1.06,
+      "promo_unit_lift_pct": -1.5
+    },
+    {
+      "dept": "PASTRY",
+      "elasticity": -0.501,
+      "r2_within": 0.036,
+      "n_sku_weeks": 14407,
+      "n_skus": 631,
+      "full_price_avg_units": 1.36,
+      "promo_avg_units": 1.23,
+      "promo_unit_lift_pct": -9.4
+    },
+    {
+      "dept": "NUTRITION",
+      "elasticity": -0.621,
+      "r2_within": 0.04,
+      "n_sku_weeks": 21563,
+      "n_skus": 1374,
+      "full_price_avg_units": 1.26,
+      "promo_avg_units": 1.45,
+      "promo_unit_lift_pct": 14.9
+    },
+    {
+      "dept": "SEAFOOD-PCKGD",
+      "elasticity": -0.828,
+      "r2_within": 0.098,
+      "n_sku_weeks": 6551,
+      "n_skus": 295,
+      "full_price_avg_units": 1.14,
+      "promo_avg_units": 1.32,
+      "promo_unit_lift_pct": 16.1
+    },
+    {
+      "dept": "FLORAL",
+      "elasticity": -0.111,
+      "r2_within": 0.007,
+      "n_sku_weeks": 1370,
+      "n_skus": 100,
+      "full_price_avg_units": 1.24,
+      "promo_avg_units": 1.51,
+      "promo_unit_lift_pct": 22.1
+    }
+  ],
+  "price_elasticity_note": "Within-SKU fixed-effects log-log elasticity (d ln Q / d ln P) across SKU-weeks (>=4 weeks, excl. KIOSK-GAS & MISC SALES TRAN). Observational revenue/unit proxy; Dunnhumby omits COGS and shelf-price endogeneity controls."
 }

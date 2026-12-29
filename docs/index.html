@@ -86,7 +86,7 @@
       <section class="card p-5">
         <div class="mb-3">
           <h2 class="text-sm font-semibold text-white">Revenue Realization Bridge (Gross → Net)</h2>
-          <p class="text-xs text-slate-400">Reconciles Gross Shelf Value less Retail &amp; Coupon Discounts to Net Realized Sales</p>
+          <p class="text-xs text-slate-400">Reconciles Gross Shelf Value less Retail &amp; Coupon Discounts to Net Realized Sales (excl. $7,576 manufacturer-funded coupon match disc, not deducted from retailer net sales)</p>
         </div>
         <div class="h-64"><canvas id="bridgeChart"></canvas></div>
       </section>
@@ -117,6 +117,35 @@
           <p class="text-xs text-slate-400">Top 12 departments ranked by total sales value</p>
         </div>
         <div class="h-80"><canvas id="deptChart"></canvas></div>
+      </section>
+
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="card p-5">
+          <div class="mb-3">
+            <h2 class="text-sm font-semibold text-white">Within-SKU Price Elasticity (Top 10 Depts)</h2>
+            <p class="text-xs text-slate-400">Fixed-effects log-log slope (Δln Q / Δln P, ≥4 weeks/SKU, excl. fuel &amp; misc). More negative = more price-sensitive. Observational proxy (no COGS / endogeneity control).</p>
+          </div>
+          <div class="h-72"><canvas id="elasticityChart"></canvas></div>
+        </div>
+        <div class="card overflow-hidden">
+          <div class="border-b border-slate-800 px-5 py-3.5">
+            <h2 class="text-sm font-semibold text-white">Elasticity &amp; Raw Promo Unit Lift</h2>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900/70 text-slate-400">
+                <tr>
+                  <th class="px-4 py-2.5">Department</th>
+                  <th class="px-3 py-2.5 text-right">β</th>
+                  <th class="px-3 py-2.5 text-right">R²</th>
+                  <th class="px-3 py-2.5 text-right">SKU-Wks</th>
+                  <th class="px-4 py-2.5 text-right">Promo Lift</th>
+                </tr>
+              </thead>
+              <tbody id="elasticityBody" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </div>
 
@@ -318,6 +347,33 @@
         data: { labels: topDepts.map(d => d.dept), datasets: deptDatasets },
         options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, scales: { x: { stacked: bf === 'all' }, y: { stacked: bf === 'all' } } }
       });
+
+      const elast = DATA.price_elasticity || [];
+      mountChart('elasticityChart', {
+        type: 'bar',
+        data: {
+          labels: elast.map(e => e.dept),
+          datasets: [{
+            label: 'Elasticity (β)',
+            data: elast.map(e => e.elasticity),
+            backgroundColor: elast.map(e => e.elasticity <= -1 ? '#f59e0b' : '#38bdf8')
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { title: { display: true, text: 'Within-SKU Elasticity (Δln Q / Δln P)' } } }
+        }
+      });
+      document.getElementById('elasticityBody').innerHTML = elast.map(e => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="px-4 py-2 font-medium text-slate-200">${e.dept}</td>
+          <td class="px-3 py-2 text-right font-mono ${e.elasticity <= -1 ? 'text-amber-300' : 'text-sky-300'}">${e.elasticity.toFixed(3)}</td>
+          <td class="px-3 py-2 text-right font-mono text-slate-400">${e.r2_within.toFixed(3)}</td>
+          <td class="px-3 py-2 text-right font-mono text-slate-400">${fmtNum(e.n_sku_weeks)}</td>
+          <td class="px-4 py-2 text-right font-mono ${e.promo_unit_lift_pct >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${e.promo_unit_lift_pct >= 0 ? '+' : ''}${e.promo_unit_lift_pct.toFixed(1)}%</td>
+        </tr>
+      `).join('');
 
       mountChart('incomeChart', {
         type: 'bar',
