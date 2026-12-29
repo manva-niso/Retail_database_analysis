@@ -838,24 +838,30 @@
   "discount_depth": [
     {
       "bucket": "0% (Full Price)",
-      "rows": 1276304,
-      "units": 1747930,
-      "sales": 3948619.96,
-      "avg_units_per_line": 1.37,
-      "disc": 0.01
+      "rows": 1276297,
+      "units": 1594883,
+      "units_all": 1711774,
+      "rows_excl_nonunit": 1271332,
+      "sales": 3948499.85,
+      "avg_units_per_line": 1.25,
+      "disc": 0.0
     },
     {
       "bucket": "1\u201310%",
-      "rows": 170434,
-      "units": 257341481,
-      "sales": 1088338.35,
-      "avg_units_per_line": 1509.92,
-      "disc": 55394.55
+      "rows": 170441,
+      "units": 193658,
+      "units_all": 257377637,
+      "rows_excl_nonunit": 147312,
+      "sales": 1088458.46,
+      "avg_units_per_line": 1.31,
+      "disc": 55394.56
     },
     {
       "bucket": "11\u201320%",
       "rows": 321561,
-      "units": 411123,
+      "units": 410913,
+      "units_all": 411123,
+      "rows_excl_nonunit": 321553,
       "sales": 979834.69,
       "avg_units_per_line": 1.28,
       "disc": 170145.97
@@ -863,7 +869,9 @@
     {
       "bucket": "21\u201335%",
       "rows": 446350,
-      "units": 582283,
+      "units": 582255,
+      "units_all": 582283,
+      "rows_excl_nonunit": 446347,
       "sales": 1166393.02,
       "avg_units_per_line": 1.3,
       "disc": 436063.9
@@ -871,17 +879,21 @@
     {
       "bucket": "36\u201350%",
       "rows": 302052,
-      "units": 459466,
+      "units": 454049,
+      "units_all": 459466,
+      "rows_excl_nonunit": 302050,
       "sales": 711066.26,
-      "avg_units_per_line": 1.52,
+      "avg_units_per_line": 1.5,
       "disc": 537891.83
     },
     {
       "bucket": ">50%",
       "rows": 79031,
-      "units": 143339,
+      "units": 114117,
+      "units_all": 143339,
+      "rows_excl_nonunit": 79029,
       "sales": 163210.8,
-      "avg_units_per_line": 1.81,
+      "avg_units_per_line": 1.44,
       "disc": 241467.18
     }
   ],
@@ -1337,5 +1349,6 @@
       "units": 46291,
       "retail_disc": 23306.65
     }
-  ]
+  ],
+  "discount_depth_note": "avg_units_per_line and units exclude KIOSK-GAS and MISC SALES TRAN (non-unit/fractional quantities); sales, rows, and disc include all 2,595,732 transactions."
 }
