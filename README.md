@@ -3,6 +3,7 @@
 **Avaloka Retail Analytics** is an end-to-end empirical grocery margin, promotion, and customer-intelligence study built with **Python 3.12**, **Jupyter Notebook**, **PostgreSQL**, **Chart.js**, **Tailwind CSS**, and **GitHub Pages**.
 
 - **Interactive Analytics Dashboard (GitHub Pages):** [https://manva-niso.github.io/Retail_database_analysis/](https://manva-niso.github.io/Retail_database_analysis/)
+- **Main Analysis Report (PDF):** [`Report.pdf`](Report.pdf)
 - **Detailed Study Write-up:** [`docs/README.md`](docs/README.md)
 - **Dataset Source:** [Dunnhumby Complete Journey](https://www.dunnhumby.com/source-files/)
 
