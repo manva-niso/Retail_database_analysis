@@ -15,7 +15,7 @@
 
 ## Architecture Highlights
 
-- **102-Week Empirical Dataset**: Analyzes **299,787 transactions**, **158,567 baskets**, **2,498 households**, and **40,502 SKUs** (`$928,388.19` net sales, `15.18%` effective promo rate, `2,318` coupon redemptions) from the sampled Dunnhumby dataset.
+- **102-Week Empirical Dataset**: Analyzes **2,595,732 transactions**, **276,484 baskets**, **2,500 households**, and **92,339 SKUs** (`$8,057,463.08` net sales, `$9,498,426.52` gross shelf value, `15.17%` effective promo rate, `2,318` coupon redemptions, **`0` unmatched product rows**) from the complete Dunnhumby Complete Journey dataset.
 - **Zero-Backend GitHub Pages Dashboard**: Pre-aggregated `docs/data/summary.json` (~26 KB) powers an instant-loading interactive Chart.js dashboard with week-window and brand-focus filters.
 
 ## Data & Flow Diagrams
@@ -99,8 +99,8 @@ jupyter notebook analysis_pipeline/Retail_Margin_Analysis_Pipeline.ipynb
 
 ## Known Limitations
 
-- The published `docs/data/summary.json` is aggregated from the sampled `data_json/` subset (`product.json` does not cover every sold `PRODUCT_ID` in `transaction_data.json`), which is why `OTHER` / `Unknown` appears prominently in department/brand slices.
-- Static snapshot — no live POS streaming backend.
+- Dunnhumby Complete Journey omits true COGS, so the dashboard reports realized revenue and promotional discount rates rather than true accounting gross margin.
+- Static GitHub Pages snapshot — no live POS streaming backend.
 
 ## License
 
