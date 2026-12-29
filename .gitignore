@@ -1,0 +1,4 @@
+# Unnecessary / generated artifacts
+Report.docx
+analysis_pipeline/charts/
+*.docx
